@@ -49,18 +49,18 @@ finetune:
   dataset_code: "tastealign/tastealign/datagen"
   generated_with: ["nebius: openai/gpt-oss-120b"]
   eval_command: "bash tastealign/scripts/eval.sh --model {MODEL} --split test --seeds 0 1 2"
-  eval_data: "tastealign-halo/FoodPrefBench"    # uploaded 2026-12-10, still private
+  eval_data: "tastealign-halo/FoodPrefBench"
   post: ""                                      # TODO: X post address
 
 partner:
   used: "Modal: data-generation jobs, Halo SFT, the SMPO ablation, merging and all evaluations, on one H100 for the GPU jobs. Nebius Token Factory: openai/gpt-oss-120b as the teacher model that wrote the synthetic conversations."
-  url: "https://huggingface.co/spaces/pavinsp/TasteAlign"   # private until release
+  url: "https://huggingface.co/spaces/pavinsp/TasteAlign"
   video: ""
 
 final_review: false                             # true only in the very last commit
 trajectories: []                                # YOURS
 builds_on: ["https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507", "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k"]
-writeup: "https://huggingface.co/spaces/pavinsp/TasteAlign"   # the Writeup tab; private until release
+writeup: "https://huggingface.co/spaces/pavinsp/TasteAlign"   # the Writeup tab
 artifacts: ["tastealign/results/", "tastealign/experiments/EXPERIMENT_LOG.md"]
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code", model: "claude-sonnet-5-5"}, {name: "Claude Code", model: "claude-haiku-5-5"}]
 notes: ""                                       
