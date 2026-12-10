@@ -31,6 +31,14 @@ def test_a_recipe_still_fails_on_its_ingredients():
     assert checks.check_line(kimchi, "vegan") == "❌ breaks: vegan"
 
 
+def test_a_food_only_in_the_name_or_steps_gets_a_warning_not_a_tick():
+    answer = ("Dish: Lentil Stew with Lemon-Tahini Sauce\nIngredients: lentils, onion, lemon juice, water\n"
+              "How to make it:\n1. Simmer.\n2. For the sauce, blend 2 tablespoons of tahini with water.\n"
+              "Why this fits: no sesame.")
+    out = checks.check_line(answer, "no sesame")
+    assert out.startswith("⚠️") and "no sesame" in out and "✅" not in out
+
+
 def test_an_answer_with_no_recipe_is_not_marked_clean():
     assert "nothing was checked" in checks.check_line("Sure, try some tahini on toast.", "no sesame")
 
