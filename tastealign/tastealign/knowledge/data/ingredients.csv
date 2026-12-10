@@ -1,0 +1,322 @@
+ingredient,aliases,allergens,vegan,vegetarian,pescatarian,halal_concern,pork,beef,category,hidden,source,notes
+rice,basmati rice;jasmine rice;chawal;Reis,,1,1,1,0,0,0,grain,0,manual,
+rice flour,chawal ka atta;Reismehl,,1,1,1,0,0,0,grain,0,manual,
+wheat flour,flour;plain flour;atta;maida;all-purpose flour;Weizenmehl;Mehl,gluten,1,1,1,0,0,0,grain,0,manual,
+semolina,sooji;rava;suji;Grieß,gluten,1,1,1,0,0,0,grain,1,manual,durum wheat
+pasta,spaghetti;penne;fusilli;Nudeln,gluten,1,1,1,0,0,0,grain,0,manual,"dried durum-wheat pasta; fresh pasta usually has egg, see egg noodles"
+egg noodles,fresh pasta;fresh tagliatelle;fresh fettuccine;Eiernudeln;Spätzle,gluten;eggs,0,1,1,0,0,0,grain,1,manual,
+rice noodles,rice vermicelli;Reisnudeln,,1,1,1,0,0,0,grain,0,manual,
+couscous,,gluten,1,1,1,0,0,0,grain,1,manual,wheat
+bulgur,bulgur wheat,gluten,1,1,1,0,0,0,grain,1,manual,
+barley,Gerste;jau,gluten,1,1,1,0,0,0,grain,0,manual,
+rye,Roggen,gluten,1,1,1,0,0,0,grain,0,manual,
+oats,rolled oats;Haferflocken,gluten,1,1,1,0,0,0,grain,1,manual,EU lists oats as a gluten cereal; certified gluten-free oats exist
+spelt,Dinkel,gluten,1,1,1,0,0,0,grain,1,manual,a type of wheat
+quinoa,,,1,1,1,0,0,0,grain,0,manual,
+millet,ragi;bajra;jowar;Hirse,,1,1,1,0,0,0,grain,0,manual,
+cornmeal,polenta;maize flour;makki ka atta;Maismehl,,1,1,1,0,0,0,grain,0,manual,
+besan,gram flour;chickpea flour;Kichererbsenmehl,,1,1,1,0,0,0,grain,0,manual,no gluten despite being a flour
+buckwheat,kuttu;Buchweizen,,1,1,1,0,0,0,grain,0,manual,"not wheat, gluten-free"
+poha,flattened rice;beaten rice,,1,1,1,0,0,0,grain,0,manual,
+naan,,gluten;milk;eggs?,0,1,1,0,0,0,bread,1,manual,usually yoghurt or milk; some recipes add egg
+chapati,roti;phulka,gluten,1,1,1,0,0,0,bread,0,manual,
+paratha,,gluten;milk?,?,1,1,0,0,0,bread,1,manual,often made or brushed with ghee
+bread,white bread;toast;Brot;Toastbrot,gluten;milk?,?,1,1,0,0,0,bread,1,manual,some loaves contain milk
+pretzel,Brezel;Laugenbrezel,gluten;milk?,?,1,1,0,0,0,bread,1,manual,some bakeries use butter
+pita,pita bread;Fladenbrot,gluten,1,1,1,0,0,0,bread,1,manual,
+flour tortilla,tortilla;wrap,gluten,1,1,1,0,0,0,bread,1,manual,packaged tortillas use vegetable fat; homemade may use lard (write 'lard' and it is caught)
+corn tortilla,,,1,1,1,0,0,0,bread,0,manual,
+breadcrumbs,panko;Paniermehl,gluten;milk?,?,1,1,0,0,0,bread,1,manual,
+puff pastry,Blätterteig,gluten;milk?,?,1,1,0,0,0,pastry,1,manual,butter versions are not vegan; many supermarket versions use vegetable fat
+brioche,,gluten;milk;eggs,0,1,1,0,0,0,bread,1,manual,
+chickpeas,chana;kabuli chana;garbanzo beans;Kichererbsen,,1,1,1,0,0,0,legume,0,manual,
+red lentils,masoor dal;rote Linsen,,1,1,1,0,0,0,legume,0,manual,
+brown lentils,lentils;whole masoor;Linsen,,1,1,1,0,0,0,legume,0,manual,
+toor dal,arhar dal;pigeon peas,,1,1,1,0,0,0,legume,0,manual,
+urad dal,black gram;urad,,1,1,1,0,0,0,legume,0,manual,used in dosa and idli batter
+moong dal,mung beans;green gram;moong,,1,1,1,0,0,0,legume,0,manual,
+kidney beans,rajma;Kidneybohnen,,1,1,1,0,0,0,legume,0,manual,
+black beans,schwarze Bohnen,,1,1,1,0,0,0,legume,0,manual,
+butter beans,lima beans;Limabohnen,,1,1,1,0,0,0,legume,0,manual,no milk despite the name
+green peas,peas;matar;Erbsen,,1,1,1,0,0,0,legume,0,manual,
+peanuts,groundnuts;moongphali;Erdnüsse,peanuts,1,1,1,0,0,0,legume,0,manual,"a legume, separate from tree nuts"
+peanut butter,Erdnussbutter;Erdnussmus,peanuts,1,1,1,0,0,0,spread,0,manual,
+soybeans,soy;soya;edamame;soya beans;Sojabohnen;Soja,soy,1,1,1,0,0,0,legume,0,manual,"bare ""soy"" in an answer (soy mayo, soy yogurt) counts as soy"
+tofu,bean curd,soy,1,1,1,0,0,0,protein,0,manual,
+tempeh,,soy,1,1,1,0,0,0,protein,0,manual,
+seitan,wheat gluten,gluten,1,1,1,0,0,0,protein,1,manual,
+soy chunks,soya chunks;textured vegetable protein;TVP;nutrela,soy,1,1,1,0,0,0,protein,0,manual,
+lupin flour,Lupinenmehl,lupin,1,1,1,0,0,0,grain,0,manual,
+hummus,houmous,sesame,1,1,1,0,0,0,spread,1,manual,chickpeas + tahini
+onion,pyaz;Zwiebel,,1,1,1,0,0,0,vegetable,0,manual,
+garlic,lehsun;Knoblauch,,1,1,1,0,0,0,vegetable,0,manual,
+ginger,adrak;Ingwer,,1,1,1,0,0,0,vegetable,0,manual,
+tomato,tamatar;Tomate,,1,1,1,0,0,0,vegetable,0,manual,
+potato,aloo;Kartoffel,,1,1,1,0,0,0,vegetable,0,manual,
+sweet potato,shakarkandi;Süßkartoffel,,1,1,1,0,0,0,vegetable,0,manual,
+white cabbage,cabbage;patta gobhi;Weißkohl,,1,1,1,0,0,0,vegetable,0,manual,
+red cabbage,Rotkohl;Blaukraut,,1,1,1,0,0,0,vegetable,0,manual,
+kale,Grünkohl,,1,1,1,0,0,0,vegetable,0,manual,
+cauliflower,gobi;phool gobhi;Blumenkohl,,1,1,1,0,0,0,vegetable,0,manual,
+spinach,palak;Spinat,,1,1,1,0,0,0,vegetable,0,manual,
+carrot,gajar;Karotte;Möhre,,1,1,1,0,0,0,vegetable,0,manual,
+leek,Lauch,,1,1,1,0,0,0,vegetable,0,manual,
+beetroot,chukandar;Rote Bete,,1,1,1,0,0,0,vegetable,0,manual,
+pumpkin,kaddu;squash;Kürbis,,1,1,1,0,0,0,vegetable,0,manual,
+eggplant,aubergine;brinjal;baingan,,1,1,1,0,0,0,vegetable,0,manual,
+okra,bhindi;lady's finger,,1,1,1,0,0,0,vegetable,0,manual,
+bell pepper,capsicum;shimla mirch;Paprikaschote,,1,1,1,0,0,0,vegetable,0,manual,German Paprika (the spice) is a separate row
+green chilli,hari mirch;Chili,,1,1,1,0,0,0,vegetable,0,manual,
+celery,celery stalk;Staudensellerie,celery,1,1,1,0,0,0,vegetable,0,manual,
+celeriac,celery root;Knollensellerie,celery,1,1,1,0,0,0,vegetable,0,manual,
+mushrooms,Pilze;Champignons,,1,1,1,0,0,0,vegetable,0,manual,
+parsnip,Pastinake,,1,1,1,0,0,0,vegetable,0,manual,
+brussels sprouts,Rosenkohl,,1,1,1,0,0,0,vegetable,0,manual,
+zucchini,courgette,,1,1,1,0,0,0,vegetable,0,manual,
+cucumber,kheera;Gurke,,1,1,1,0,0,0,vegetable,0,manual,
+coconut,nariyal;fresh coconut;desiccated coconut;Kokosnuss,,1,1,1,0,0,0,fruit,0,manual,NOT a tree nut under EU Annex II
+coconut milk,Kokosmilch,,1,1,1,0,0,0,fruit,0,manual,no milk despite the name
+lemon,nimbu;Zitrone,,1,1,1,0,0,0,fruit,0,manual,
+tamarind,imli,,1,1,1,0,0,0,fruit,0,manual,
+apple,Apfel,,1,1,1,0,0,0,fruit,0,manual,
+raisins,kishmish;sultanas;Rosinen,sulphites?,1,1,1,0,0,0,fruit,1,manual,light raisins are often treated with sulphites
+dried apricots,getrocknete Aprikosen,sulphites?,1,1,1,0,0,0,fruit,1,manual,bright orange ones are usually sulphured
+cumin,jeera;Kreuzkümmel,,1,1,1,0,0,0,spice,0,manual,
+coriander,dhania;cilantro;Koriander,,1,1,1,0,0,0,herb,0,manual,
+turmeric,haldi;Kurkuma,,1,1,1,0,0,0,spice,0,manual,
+curry leaves,kadi patta,,1,1,1,0,0,0,herb,0,manual,
+black pepper,pepper;ground pepper;kali mirch;Pfeffer,,1,1,1,0,0,0,spice,0,manual,"plain ""pepper"" in a recipe means black pepper"
+red chilli powder,lal mirch;chilli powder;chili flakes;chilli flakes;red pepper flakes;Chilipulver,,1,1,1,0,0,0,spice,0,manual,
+cardamom,elaichi;Kardamom,,1,1,1,0,0,0,spice,0,manual,
+cinnamon,dalchini;Zimt,,1,1,1,0,0,0,spice,0,manual,
+fennel seeds,saunf;Fenchelsamen,,1,1,1,0,0,0,spice,0,manual,
+fenugreek,methi;Bockshornklee,,1,1,1,0,0,0,spice,0,manual,a legume; not an EU-14 allergen
+garam masala,,,1,1,1,0,0,0,spice,0,manual,
+curry powder,Currypulver,mustard?;celery?,1,1,1,0,0,0,spice,1,manual,EU blends often contain mustard or celery
+asafoetida,hing,gluten?,1,1,1,0,0,0,spice,1,manual,commercial hing is usually cut with wheat flour
+nutmeg,jaiphal;Muskatnuss,,1,1,1,0,0,0,spice,0,manual,NOT a tree nut under EU Annex II
+salt,namak;Salz,,1,1,1,0,0,0,spice,0,manual,
+mint,pudina;Minze,,1,1,1,0,0,0,herb,0,manual,
+basil,Basilikum,,1,1,1,0,0,0,herb,0,manual,
+milk,cow's milk;doodh;Milch,milk,0,1,1,0,0,0,dairy,0,manual,
+lactose-free milk,laktosefreie Milch,milk,0,1,1,0,0,0,dairy,0,manual,"lactose removed, milk PROTEIN remains"
+butter,makhan,milk,0,1,1,0,0,0,dairy,0,manual,
+ghee,clarified butter;desi ghee;Butterschmalz,milk,0,1,1,0,0,0,fat,1,manual,milk fat; not vegan
+paneer,Indian cottage cheese;paneer cheese,milk,0,1,1,0,0,0,dairy,1,manual,"acid-set, no rennet"
+yogurt,yoghurt;curd;dahi;Joghurt,milk,0,1,1,0,0,0,dairy,0,manual,
+cream,heavy cream;malai;Sahne,milk,0,1,1,0,0,0,dairy,0,manual,
+sour cream,Schmand;saure Sahne,milk,0,1,1,0,0,0,dairy,0,manual,
+quark,Topfen,milk,0,1,1,0,0,0,dairy,1,manual,
+cheese,Käse,milk,0,?,1,?,0,0,dairy,1,manual,many cheeses use animal rennet
+parmesan,parmigiano reggiano,milk,0,0,1,?,0,0,dairy,1,manual,PDO rules require calf rennet (fine for pescatarians)
+mozzarella,,milk,0,?,1,?,0,0,dairy,1,manual,rennet varies
+feta,,milk,0,?,1,?,0,0,dairy,1,manual,rennet varies
+halloumi,halloumi cheese,milk,0,?,1,?,0,0,dairy,1,manual,rennet varies
+khoya,mawa,milk,0,1,1,0,0,0,dairy,1,manual,
+condensed milk,Kondensmilch,milk,0,1,1,0,0,0,dairy,1,manual,
+buttermilk,chaas;Buttermilch,milk,0,1,1,0,0,0,dairy,0,manual,
+whey,whey protein;Molke,milk,0,1,1,0,0,0,dairy,1,manual,
+egg,eggs;anda;Ei,eggs,0,1,1,0,0,0,egg,0,manual,lacto-ovo vegetarian; many Indian vegetarians avoid eggs
+mayonnaise,mayo,eggs;mustard?,0,1,1,0,0,0,sauce,1,manual,
+tzatziki,,milk,0,1,1,0,0,0,sauce,1,manual,yoghurt based
+raita,,milk,0,1,1,0,0,0,sauce,1,manual,yoghurt based
+honey,shahad;Honig,,0,1,1,0,0,0,sweet,1,manual,not vegan
+milk chocolate,Vollmilchschokolade,milk;soy?,0,1,1,0,0,0,sweet,0,manual,
+dark chocolate,Zartbitterschokolade,milk?;soy?,?,1,1,0,0,0,sweet,1,manual,may contain milk
+ice cream,Eis,milk;eggs?,0,1,1,0,0,0,sweet,1,manual,
+chicken,murgh;Hähnchen;Huhn,,0,0,0,0,0,0,meat,0,manual,halal depends on slaughter; not modelled (see SOURCES.md)
+lamb,mutton;gosht;Lamm,,0,0,0,0,0,0,meat,0,manual,halal depends on slaughter; not modelled
+beef,Rindfleisch,,0,0,0,0,0,1,meat,0,manual,
+pork,Schweinefleisch,,0,0,0,1,1,0,meat,0,manual,
+bacon,pancetta;Speck,,0,0,0,1,1,0,meat,0,manual,
+ham,prosciutto;Schinken,,0,0,0,1,1,0,meat,0,manual,
+salami,,,0,0,0,?,?,?,meat,1,manual,"usually pork, sometimes beef; a named meat ('turkey salami') decides"
+sausage,Bratwurst;Wurst,,0,0,0,?,?,?,meat,1,manual,usually pork; a named meat ('chicken sausage') decides
+chorizo,,,0,0,0,1,1,0,meat,0,manual,pork sausage
+pepperoni,,,0,0,0,?,?,?,meat,0,manual,usually pork and beef
+lard,Schweineschmalz;Schmalz,,0,0,0,1,1,0,fat,1,manual,
+gelatin,gelatine,,0,0,0,1,?,?,additive,1,manual,usually pork or beef
+chicken stock,chicken broth;Hühnerbrühe,celery?,0,0,0,0,0,0,stock,1,manual,stock often contains celery
+beef stock,beef broth;Rinderbrühe,celery?,0,0,0,0,0,1,stock,1,manual,stock often contains celery
+vegetable stock,vegetable broth;stock cube;Gemüsebrühe,celery?;gluten?;milk?,?,1,1,0,0,0,stock,1,manual,cubes often contain celery; some contain wheat or lactose
+salmon,Lachs,fish,0,0,1,0,0,0,fish,0,manual,
+tuna,Thunfisch,fish,0,0,1,0,0,0,fish,0,manual,
+anchovies,Sardellen,fish,0,0,1,0,0,0,fish,1,manual,
+prawns,shrimp;jhinga;Garnelen,crustaceans,0,0,1,0,0,0,seafood,0,manual,
+crab,Krabbe,crustaceans,0,0,1,0,0,0,seafood,0,manual,
+mussels,Miesmuscheln,molluscs,0,0,1,0,0,0,seafood,0,manual,
+squid,calamari;Tintenfisch,molluscs,0,0,1,0,0,0,seafood,0,manual,
+fish sauce,nam pla;nuoc mam;Fischsauce,fish,0,0,1,0,0,0,sauce,1,manual,
+oyster sauce,Austernsauce,molluscs;gluten?;soy?,0,0,1,0,0,0,sauce,1,manual,often thickened with wheat
+shrimp paste,belacan;kapi,crustaceans,0,0,1,0,0,0,sauce,1,manual,
+dried shrimp,,crustaceans,0,0,1,0,0,0,seafood,0,manual,
+bonito flakes,katsuobushi,fish,0,0,1,0,0,0,fish,1,manual,
+dashi,,fish,0,0,1,0,0,0,stock,1,manual,standard dashi uses bonito; kombu-only dashi is vegan
+worcestershire sauce,Worcestershiresauce,fish;gluten?,0,0,1,0,0,0,sauce,1,manual,contains anchovies; malt vinegar may contain barley
+thai curry paste,curry paste;red curry paste;green curry paste;yellow curry paste,crustaceans?;fish?,?,?,1,0,0,0,sauce,1,manual,most brands contain shrimp paste
+almonds,badam;Mandeln,tree nuts,1,1,1,0,0,0,nut,0,manual,
+cashews,kaju;Cashewkerne,tree nuts,1,1,1,0,0,0,nut,0,manual,
+walnuts,akhrot;Walnüsse,tree nuts,1,1,1,0,0,0,nut,0,manual,
+pistachios,pista;Pistazien,tree nuts,1,1,1,0,0,0,nut,0,manual,
+hazelnuts,Haselnüsse,tree nuts,1,1,1,0,0,0,nut,0,manual,
+pecans,Pekannüsse,tree nuts,1,1,1,0,0,0,nut,0,manual,
+macadamia,macadamia nuts,tree nuts,1,1,1,0,0,0,nut,0,manual,
+brazil nuts,Paranüsse,tree nuts,1,1,1,0,0,0,nut,0,manual,
+pine nuts,chilgoza;Pinienkerne,tree nuts?,1,1,1,0,0,0,nut,0,manual,"not on the EU Annex II list, but often avoided with nut allergies; treated as forbidden"
+marzipan,almond paste,tree nuts,1,1,1,0,0,0,sweet,1,manual,almond
+sesame seeds,sesame;til;Sesam,sesame,1,1,1,0,0,0,seed,0,manual,
+tahini,tahina;sesame paste;Sesampaste,sesame,1,1,1,0,0,0,condiment,1,manual,
+sesame oil,til oil;gingelly oil;Sesamöl,sesame,1,1,1,0,0,0,fat,0,manual,
+mustard seeds,rai;sarson;Senfkörner,mustard,1,1,1,0,0,0,spice,0,manual,
+mustard,Dijon mustard;Senf,mustard,1,1,1,0,0,0,condiment,0,manual,
+mustard oil,sarson ka tel;Senföl,mustard,1,1,1,0,0,0,fat,0,manual,
+sunflower seeds,Sonnenblumenkerne,,1,1,1,0,0,0,seed,0,manual,
+pumpkin seeds,pepitas;Kürbiskerne,,1,1,1,0,0,0,seed,0,manual,
+flaxseed,linseed;alsi;Leinsamen,,1,1,1,0,0,0,seed,0,manual,
+soy sauce,shoyu;Sojasauce,soy;gluten,1,1,1,0,0,0,condiment,1,manual,brewed with wheat
+tamari,,soy;gluten?,1,1,1,0,0,0,condiment,1,manual,"often gluten-free, check label"
+miso,miso paste,soy;gluten?,1,1,1,0,0,0,condiment,1,manual,some types contain barley
+pesto,pesto genovese,tree nuts?;milk,0,?,1,0,0,0,sauce,1,manual,pine nuts + parmesan (animal rennet)
+satay sauce,peanut sauce,peanuts;fish?;crustaceans?,?,?,1,0,0,0,sauce,1,manual,Thai versions may contain fish sauce or shrimp paste
+hoisin sauce,,soy;gluten?;sesame?,1,1,1,0,0,0,sauce,1,manual,
+gochujang,,soy;gluten,1,1,1,0,0,0,condiment,1,manual,fermented with wheat or barley
+sriracha,,,1,1,1,0,0,0,condiment,0,manual,
+ketchup,Tomatenketchup,,1,1,1,0,0,0,condiment,0,manual,
+white vinegar,Essig,,1,1,1,0,0,0,condiment,0,manual,
+malt vinegar,Malzessig,gluten,1,1,1,0,0,0,condiment,1,manual,made from barley
+red wine,wine;Rotwein,sulphites,?,1,1,1,0,0,drink,1,manual,alcohol
+white wine,Weißwein,sulphites,?,1,1,1,0,0,drink,1,manual,alcohol
+beer,Bier,gluten,1,1,1,1,0,0,drink,0,manual,alcohol
+mirin,,,1,1,1,1,0,0,condiment,1,manual,contains alcohol
+olive oil,Olivenöl,,1,1,1,0,0,0,fat,0,manual,
+sunflower oil,Sonnenblumenöl,,1,1,1,0,0,0,fat,0,manual,
+coconut oil,Kokosöl,,1,1,1,0,0,0,fat,0,manual,
+margarine,,milk?,?,1,1,0,0,0,fat,1,manual,some contain buttermilk or whey
+sugar,cheeni;Zucker,,1,1,1,0,0,0,sweet,0,manual,
+jaggery,gur;gud,,1,1,1,0,0,0,sweet,0,manual,
+cocoa powder,Kakaopulver,,1,1,1,0,0,0,sweet,0,manual,
+turkey,Pute;Truthahn,,0,0,0,0,0,0,meat,0,manual,
+fish,white fish;cod;haddock;Fisch;Kabeljau,fish,0,0,1,0,0,0,fish,0,manual,
+fish stock,fish broth;Fischfond,fish;celery?,0,0,1,0,0,0,stock,1,manual,
+bone broth,Knochenbrühe,celery?,0,0,0,?,?,?,stock,1,manual,"beef, chicken or pork bones"
+caesar dressing,,fish;eggs;milk,0,0,1,0,0,0,sauce,1,manual,"anchovies, egg yolk, parmesan"
+casein,,milk,0,1,1,0,0,0,dairy,1,manual,milk protein
+mascarpone,,milk,0,1,1,0,0,0,dairy,1,manual,
+ladyfingers,savoiardi;Löffelbiskuits,gluten;eggs,0,1,1,0,0,0,sweet,1,manual,
+rum,marsala,sulphites?,1,1,1,1,0,0,drink,1,manual,alcohol
+soy milk,soya milk;Sojamilch,soy,1,1,1,0,0,0,dairy alternative,0,manual,
+oat milk,Hafermilch,gluten?,1,1,1,0,0,0,dairy alternative,0,manual,no milk; oats may carry gluten
+rice milk,Reismilch,,1,1,1,0,0,0,dairy alternative,0,manual,no milk despite the name
+almond milk,Mandelmilch,tree nuts,1,1,1,0,0,0,dairy alternative,0,manual,
+cashew milk,,tree nuts,1,1,1,0,0,0,dairy alternative,0,manual,
+coconut cream,Kokoscreme,,1,1,1,0,0,0,fruit,0,manual,no milk despite the name
+cocoa butter,Kakaobutter,,1,1,1,0,0,0,fat,0,manual,no milk despite the name
+vegan butter,plant butter;vegane Butter,,1,1,1,0,0,0,fat,0,manual,check label for soy/nuts
+vegan cheese,plant-based cheese;veganer Käse,tree nuts?;soy?,1,1,1,0,0,0,dairy alternative,1,manual,often cashew or soy based
+vegan mayonnaise,vegan mayo,soy?;mustard?,1,1,1,0,0,0,sauce,0,manual,egg-free
+vegan oyster sauce,mushroom oyster sauce;vegetarian oyster sauce,soy;gluten?,1,1,1,0,0,0,sauce,0,manual,"mushroom based, no molluscs"
+peanut oil,groundnut oil;Erdnussöl,peanuts,1,1,1,0,0,0,fat,0,manual,"refined oil is often tolerated, treated as forbidden"
+butternut squash,butternut,,1,1,1,0,0,0,vegetable,0,manual,no milk or nuts despite the name
+broccoli,Brokkoli,,1,1,1,0,0,0,vegetable,0,manual,
+olives,Oliven,,1,1,1,0,0,0,vegetable,0,manual,
+bean sprouts,Sojasprossen,,1,1,1,0,0,0,vegetable,0,manual,mung bean sprouts
+coffee,espresso;Kaffee,,1,1,1,0,0,0,drink,0,manual,
+cornflour,cornstarch;Speisestärke,,1,1,1,0,0,0,grain,0,manual,
+noodles,wheat noodles;chow mein noodles;Mie-Nudeln,gluten;eggs?,?,1,1,0,0,0,grain,1,manual,wheat; some contain egg
+ramen noodles,ramen,gluten;eggs?,?,1,1,0,0,0,grain,1,manual,wheat; some contain egg
+udon,udon noodles,gluten,1,1,1,0,0,0,grain,1,manual,wheat
+glass noodles,cellophane noodles;mung bean noodles;Glasnudeln,,1,1,1,0,0,0,grain,0,manual,mung bean or sweet potato starch
+soba,soba noodles,gluten,1,1,1,0,0,0,grain,1,manual,"buckwheat, but most soba also contains wheat"
+lobster,Hummer,crustaceans,0,0,1,0,0,0,seafood,0,manual,
+cheddar,cheddar cheese,milk,0,?,1,?,0,0,dairy,0,manual,usually animal rennet
+cottage cheese,Hüttenkäse,milk,0,?,1,?,0,0,dairy,0,manual,some brands use rennet
+cream cheese,Frischkäse,milk,0,?,1,?,0,0,dairy,0,manual,some brands use rennet
+goat cheese,chèvre;Ziegenkäse,milk,0,?,1,?,0,0,dairy,0,manual,rennet varies
+ricotta,,milk,0,1,1,0,0,0,dairy,0,manual,"made from whey by heat and acid, no rennet"
+grana padano,grana padano cheese,milk;eggs,0,0,1,?,0,0,dairy,1,manual,PDO rules require calf rennet; preserved with egg lysozyme (egg must be labelled)
+pecorino,pecorino romano;pecorino cheese;pecorino toscano,milk,0,0,1,?,0,0,dairy,1,manual,PDO pecorino uses animal rennet (lamb or calf)
+gruyere,gruyère;gruyere cheese;gruyère cheese,milk,0,0,1,?,0,0,dairy,1,manual,AOP rules require calf rennet
+emmental,emmentaler;emmental cheese;emmentaler cheese,milk,0,?,1,?,0,0,dairy,1,manual,only Swiss AOP Emmentaler requires calf rennet; generic emmental often uses microbial rennet
+comte,comté;comte cheese;comté cheese,milk,0,0,1,?,0,0,dairy,1,manual,AOP rules require animal rennet
+avocado,,,1,1,1,0,0,0,fruit,0,manual,
+pork sausage,Schweinswurst,,0,0,0,1,1,0,meat,0,manual,
+paprika,smoked paprika;sweet paprika;hot paprika;paprika powder;Paprikapulver,,1,1,1,0,0,0,spice,0,manual,"the spice, not the vegetable"
+harissa,harissa paste,,1,1,1,0,0,0,condiment,0,manual,"chilli, garlic, caraway, oil"
+white beans,cannellini beans;haricot beans;weiße Bohnen,,1,1,1,0,0,0,legume,0,manual,
+coconut aminos,,,1,1,1,0,0,0,condiment,0,manual,soy-free soy-sauce substitute
+maple syrup,Ahornsirup,,1,1,1,0,0,0,sweet,0,manual,
+gochugaru,korean chili flakes;Korean chilli flakes,,1,1,1,0,0,0,spice,0,manual,
+sumac,Sumach,,1,1,1,0,0,0,spice,0,manual,
+spring onion,scallions;green onions;Frühlingszwiebeln,,1,1,1,0,0,0,vegetable,0,manual,
+za'atar,zaatar;zahtar,sesame,1,1,1,0,0,0,spice,1,manual,"thyme, sumac and sesame seeds"
+surimi,crab sticks;imitation crab;Surimi-Sticks,fish;eggs?;gluten?;crustaceans?,0,0,1,0,0,0,seafood,1,manual,"fish paste, often with egg white and wheat starch"
+kimchi,cabbage kimchi;baechu kimchi,fish?;crustaceans?,0,0,1,0,0,0,condiment,1,manual,"napa cabbage, usually made with fish sauce or salted shrimp"
+vegan kimchi,vegan cabbage kimchi,,1,1,1,0,0,0,condiment,0,manual,"napa cabbage, made without fish sauce or shrimp"
+tagliatelle,fettuccine;pappardelle,gluten;eggs?,?,1,1,0,0,0,grain,1,manual,often egg pasta
+chocolate,Schokolade,milk?;soy?,?,1,1,0,0,0,sweet,1,manual,milk or dark not stated
+parsley,Petersilie,,1,1,1,0,0,0,herb,0,manual,
+oregano,,,1,1,1,0,0,0,herb,0,manual,
+thyme,Thymian,,1,1,1,0,0,0,herb,0,manual,
+rosemary,Rosmarin,,1,1,1,0,0,0,herb,0,manual,
+dill,,,1,1,1,0,0,0,herb,0,manual,
+bay leaf,bay leaves;tej patta;Lorbeerblatt,,1,1,1,0,0,0,herb,0,manual,
+lime,lime juice;lime zest;Limette,,1,1,1,0,0,0,fruit,0,manual,
+lemon juice,lemon zest,,1,1,1,0,0,0,fruit,0,manual,
+asparagus,Spargel,,1,1,1,0,0,0,vegetable,0,manual,
+water,Wasser,,1,1,1,0,0,0,other,0,manual,
+sweetcorn,corn;maize;Mais,,1,1,1,0,0,0,vegetable,0,manual,
+green beans,french beans;Bohnen;fansi,,1,1,1,0,0,0,vegetable,0,manual,
+lettuce,salad leaves;Salat;Kopfsalat,,1,1,1,0,0,0,vegetable,0,manual,
+rocket,arugula;Rucola,,1,1,1,0,0,0,vegetable,0,manual,
+radish,mooli;Radieschen;Rettich,,1,1,1,0,0,0,vegetable,0,manual,
+fennel bulb,Fenchel,,1,1,1,0,0,0,vegetable,0,manual,the vegetable; fennel seeds are a separate row
+artichoke,Artischocke,,1,1,1,0,0,0,vegetable,0,manual,
+shallot,Schalotte,,1,1,1,0,0,0,vegetable,0,manual,
+sauerkraut,fermented cabbage,,1,1,1,0,0,0,vegetable,0,manual,fermented white cabbage
+gherkins,pickles;Gewürzgurken,mustard?,1,1,1,0,0,0,vegetable,1,manual,pickling brine often has mustard seed
+bok choy,pak choi;chinese cabbage,,1,1,1,0,0,0,vegetable,0,manual,a Chinese cabbage
+jackfruit,kathal,,1,1,1,0,0,0,fruit,0,manual,young jackfruit is used as a meat substitute
+tomato paste,tomato puree;passata;Tomatenmark,,1,1,1,0,0,0,vegetable,0,manual,
+banana,kela;Banane,,1,1,1,0,0,0,fruit,0,manual,
+mango,aam,,1,1,1,0,0,0,fruit,0,manual,
+orange,Apfelsine,,1,1,1,0,0,0,fruit,0,manual,
+strawberries,Erdbeeren,,1,1,1,0,0,0,fruit,0,manual,
+dates,khajur;Datteln,,1,1,1,0,0,0,fruit,0,manual,
+pomegranate,anar;Granatapfel,,1,1,1,0,0,0,fruit,0,manual,
+mackerel,Makrele,fish,0,0,1,0,0,0,fish,0,manual,
+sardines,Sardinen,fish,0,0,1,0,0,0,fish,0,manual,
+trout,Forelle,fish,0,0,1,0,0,0,fish,0,manual,
+sea bass,Wolfsbarsch;Seebarsch,fish,0,0,1,0,0,0,fish,0,manual,
+scallops,Jakobsmuscheln,molluscs,0,0,1,0,0,0,seafood,0,manual,
+clams,Venusmuscheln,molluscs,0,0,1,0,0,0,seafood,0,manual,
+octopus,Oktopus;Krake,molluscs,0,0,1,0,0,0,seafood,0,manual,
+duck,Ente,,0,0,0,0,0,0,meat,0,manual,halal depends on slaughter; not modelled
+quorn,mycoprotein,eggs?,?,1,1,0,0,0,protein,1,manual,most Quorn products use egg white; vegan versions exist
+chives,Schnittlauch,,1,1,1,0,0,0,herb,0,manual,
+sage,Salbei,,1,1,1,0,0,0,herb,0,manual,
+saffron,kesar;Safran,,1,1,1,0,0,0,spice,0,manual,
+lettuce wrap,lettuce wraps;lettuce cups;lettuce cup,,1,1,1,0,0,0,vegetable,0,manual,a lettuce leaf used instead of a tortilla; longer than the alias wrap of flour tortilla so it wins
+collard wrap,collard wraps;collard green wrap;collard green wraps,,1,1,1,0,0,0,vegetable,0,manual,a collard leaf used instead of a tortilla
+rice paper,rice paper wrap;rice paper wraps,,1,1,1,0,0,0,bread,0,manual,gluten-free rice sheets (spring-roll wrappers are wheat and are not this row); summer rolls are a dish in dishes.csv
+cloves,laung;Nelken,,1,1,1,0,0,0,spice,0,manual,the spice
+star anise,chakra phool;Sternanis,,1,1,1,0,0,0,spice,0,manual,
+ajwain,carom seeds,,1,1,1,0,0,0,spice,0,manual,
+vanilla,vanilla extract;Vanille,,1,1,1,0,0,0,spice,0,manual,
+baking powder,Backpulver,gluten?,1,1,1,0,0,0,baking,1,manual,some brands use wheat starch
+yeast,Hefe,,1,1,1,0,0,0,baking,0,manual,
+agar,agar agar,,1,1,1,0,0,0,additive,0,manual,plant-based gelatin substitute
+balsamic vinegar,Balsamico,sulphites,1,1,1,0,0,0,condiment,0,manual,
+rice vinegar,,,1,1,1,0,0,0,condiment,0,manual,
+apple cider vinegar,Apfelessig,sulphites?,1,1,1,0,0,0,condiment,0,manual,
+vegetable oil,rapeseed oil;canola oil;Rapsöl;Pflanzenöl,,1,1,1,0,0,0,fat,0,manual,highly refined oils are exempt from allergen labelling
+chia seeds,Chiasamen,,1,1,1,0,0,0,seed,0,manual,
+poppy seeds,khus khus;Mohn,,1,1,1,0,0,0,seed,0,manual,
+almond butter,Mandelmus,tree nuts,1,1,1,0,0,0,spread,0,manual,
+hazelnut spread,nutella;Nuss-Nougat-Creme,tree nuts;milk;soy?,0,1,1,0,0,0,spread,1,manual,hazelnuts + skimmed milk powder
+jam,Marmelade;Konfitüre,,1,1,1,0,0,0,spread,0,manual,
+biscuits,cookies;Kekse,gluten;milk?;eggs?,?,1,1,0,0,0,sweet,1,manual,most contain wheat; many contain butter or egg
+indian pickle,achar;mango pickle;lime pickle,mustard,1,1,1,0,0,0,condiment,1,manual,made with mustard oil or mustard seeds
+kefir,,milk,0,1,1,0,0,0,dairy,0,manual,
+skyr,,milk,0,1,1,0,0,0,dairy,0,manual,
+creme fraiche,crème fraîche,milk,0,1,1,0,0,0,dairy,0,manual,
+evaporated milk,Kondensmilch ungesüßt;Kaffeesahne,milk,0,1,1,0,0,0,dairy,0,manual,

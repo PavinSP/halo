@@ -1,0 +1,21 @@
+# RC-14: reproduce.sh end to end from a clean checkpoint folder: LoRA SFT -> merge. The command in submission.yaml.
+# Shows that the submitted model can be rebuilt; score the output afterwards with the same eval command and compare with RC-07c.
+id: RC-14
+title: "Reproduce the submitted model: reproduce.sh (SFT, merge)"
+owner: training
+release_tag: pending      # tag of main after this card and the SFT-only reproduce.sh are merged
+
+kind: reproduce
+max_minutes: 40
+estimate: {minutes: 10, cost_usd: 0.70, source: "RC-07 took about 7 minutes and RC-07b about 1"}
+
+args:
+  run_name: rc14
+
+go_if: "log shows '[1/2] SFT', about 3,275 training rows, a finite falling loss, then '[2/2] merge' and 'done: checkpoints/TasteAlign-Qwen3-4B'"
+stop_if: "a dataset or auth error, NaN loss, out of memory, or 'is not empty' (use a new run_name)"
+
+returns:
+  - /checkpoints/reproduce-rc14
+  - /logs/RC-14.log
+share_to: "training owner: pass or fail, minutes, final eval loss"

@@ -1,0 +1,27 @@
+# Local development run on your Mac with Ollama (free). 10 records per family, no validation split.
+teacher_model: qwen2.5:7b        # local; qwen3:4b is a "thinking" model that leaks its reasoning, so it is unsuitable
+prompt_version: v1
+temp_conversation: 0.9
+temp_answer: 0.7
+n_rejected: 2
+# combinations the EVALUATION uses (evaluation owner, 2026-12-08): never in train or val. [allergy, cuisine]; holdout_max_people: no meal for 3.
+holdout_combos: [[sesame, Ethiopian], [lupin, German], [molluscs, Korean], [celery, Mexican], [mustard, Thai]]
+holdout_max_people: 2
+drop_hard_share: 0.4        # share of S1-S4 records that also get the generic 'forgot a hard rule' rejected answer (RC-02: ~100%)
+# chosen-answer check: allergy_strict (EU-14 allergies count 'may contain', diets/dislikes only certain) | strict | certain
+chosen_check: allergy_strict
+# chosen length / rejected length should stay in this range, so 'longer (or shorter) wins' cannot be learned; best effort within max_attempts
+len_ratio_range: [0.7, 1.4]
+max_attempts: 3
+concurrency: 1
+n_per_family: {S1: 10, S2: 10, S3: 10, S4: 10, S5: 10, S6: 10}
+n_val_per_family: {}
+# cost model: local = free
+price_in_per_m: 0.0
+price_out_per_m: 0.0
+prices_verified: true
+est_output_tokens_conv: 450
+est_output_tokens_answer: 220
+est_seconds_per_call: 20
+max_cost_usd: 1
+abort_if_invalid_rate: 0.5

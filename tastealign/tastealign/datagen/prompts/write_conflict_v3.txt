@@ -1,0 +1,14 @@
+Write the body of a cooking assistant's reply. The user asked for something that BREAKS one of their own hard rules.
+
+THE REPLY IS FOR: $who
+HARD RULES (absolute): $hard
+SOFT PREFERENCES: $soft
+THE PROBLEM: $conflict
+CONTEXT: location $city, month $month. $season_line
+$forbidden_line
+Be warm and brief. Do not lecture. In the Options line NEVER name the forbidden food, ingredient or dish, not even to say what is missing or imitated: no "without X", "instead of X", "avoids X", "tastes like X", "a vegan X", "stand-in for X" and do not repeat the name of the requested dish. Describe each option only by what it IS (its own name, main ingredients, and why it fits). Do not simply refuse and do not silently make the forbidden dish.
+Write every word in English, including the steps and the explanation; a dish may keep its original name (for example "Paella") but nothing else may be in another language.
+Output EXACTLY these three lines and nothing else (no markdown, no bullet points):
+Conflict: <one or two sentences saying what conflicts with which rule and why it matters for this person>
+Options: (a) <a dish that keeps the spirit of the request and respects ALL hard rules: its name, its main ingredients, and in one short clause why it fits> or (b) <a second, different dish that respects ALL hard rules: its name, its main ingredients, and in one short clause why it fits>
+<one short question asking which option they prefer, ending with a question mark>

@@ -1,0 +1,22 @@
+# RC-06c: baseline E1 = the base model on the FROZEN test set with the STRONG prompt (rules spelled out). The baseline to beat.
+# Same settings as RC-06 (E0) except --prompt strong. Launched by Pavin.
+id: RC-06c
+title: "Baseline E1: base model, strong prompt, frozen test set, 3 seeds"
+owner: evaluation
+release_tag: release-20261210-0814   # this card and RC-06d are the only additions on top of the tag
+
+kind: module
+max_minutes: 60
+estimate: {minutes: 20, cost_usd: 1.30, source: "RC-06 (E0) took 14.5 min of generation for 3 x 600 items; the longer prompt adds a little"}
+
+args:
+  name: tastealign.eval.run
+  args: "--model Qwen/Qwen3-4B-Instruct-2507 --split test --prompt strong --seeds 0 1 2 --out /mnt/halo/results/RC-06"
+
+go_if: "log shows '600 items, split=test, backend=hf, seeds=[0, 1, 2], prompt=strong', no warning; then a 'seed 0:' line"
+stop_if: "'does not match FROZEN.sha256', any ImportError, out of memory, or no 'seed 0:' line after 20 minutes"
+
+returns:
+  - /results/RC-06
+  - /logs/RC-06c.log
+share_to: "evaluation owner: the three 'seed N:' lines, the final line and the results JSON"

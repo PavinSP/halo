@@ -1,0 +1,23 @@
+# RC-06: baseline E0 = the base model on the FROZEN test set (600 items, 3 seeds), default `format` prompt, official sampling.
+# This is `result.baseline` in submission.yaml. E1/E2 (strong, few-shot) come later: they need --prompt from PR #85.
+# Same one command and same Halo image the trained model will be scored with. Launched by Pavin.
+id: RC-06
+title: "Baseline E0: base model on the frozen test set, 3 seeds"
+owner: evaluation
+release_tag: release-20261210-0710   # this card is the only addition on top of the tag
+
+kind: module
+max_minutes: 60           # hard stop; about $3.95 at most
+estimate: {minutes: 20, cost_usd: 1.30, source: "H100 at $3.95/h; model load plus 3 x 600 items at batch 32 with the HF backend (not measured yet)"}
+
+args:
+  name: tastealign.eval.run
+  args: "--model Qwen/Qwen3-4B-Instruct-2507 --split test --seeds 0 1 2 --out /mnt/halo/results/RC-06"
+
+go_if: "log shows '600 items, split=test, backend=hf, seeds=[0, 1, 2], prompt=format', no 'not frozen' warning, no 'sampling override' warning; then a 'seed 0:' line"
+stop_if: "a 'not frozen' warning, 'does not match FROZEN.sha256', any ImportError, or no 'seed 0:' line after 20 minutes"
+
+returns:
+  - /results/RC-06
+  - /logs/RC-06.log
+share_to: "evaluation owner: the three 'seed N:' lines, the final 'items=600' line and the results JSON"

@@ -1,0 +1,30 @@
+# RC-10: data top-up (weak families from the first full run). Owner: data owner (says go/stop). Launched by Pavin.
+# Resumes raw/v2: writes only the failed ids of the first run and the new indices. NEVER with another seed or a new out folder (ids and scenarios would repeat).
+id: RC-10
+title: "Top-up after RC-05 for S1, S2, S3 and S5: 46 new records (S5 +34/+2 val, S1 +6/+1, S3 +2, S2 +1) and a retry of the failed ids; S4 and S6 are replaced by RC-11"
+owner: data
+release_tag: release-20261209-2117   # main 145850d (after #87): the tag 1613 has no top-up config. S5 picks its dish from dishes.csv, which #74 changed after 1613, so NEW S5 indices (and retried S5 ids) draw from the new pool; records already written are not touched (README changelog, #74)
+
+kind: datagen
+max_minutes: 30
+
+estimate: {minutes: 4, cost_usd: 0.15, source: "about 86 jobs (46 new + 40 failed ids retried), about 330 calls x $0.00047; RC-05 itself cost $7.96 by the log for 13,743 calls"}
+
+args:
+  config: tastealign/configs/datagen_topup.yaml
+  out: raw/v2
+  seed: 2026
+
+before_launch:
+  - "data owner confirms go. S4 and S6 are NOT in this top-up: RC-11 replaces them (F4 dish names, F6 'opposite' wording, quality owner's review of the RC-05 sample)."
+  - "Check out the tag first: git switch --detach release-20261209-2117 (Modal uploads the local working tree). Back to main once the run is going."
+  - "Run the free dry run: python -m tastealign.datagen.generate --config tastealign/configs/datagen_topup.yaml --seed 2026 --dry-run (it counts ALL jobs; the run skips the ones already written)."
+  - "Log must say '3250 records already done' (raw/v2 also holds the S4 and S6 records) and about 86 to go (46 new + the failed ids of S1, S2, S3 and S5). The failed ids of RC-05 are retried too, but the teacher cache replays the same replies, so most fail again at no cost: the new indices carry the shortfall."
+
+go_if: "log says '3250 records already done' (raw/v2 also holds the S4 and S6 records) and about 86 to go; records appear; after the first 50 calls fewer than 10% invalid; no auth/key error"
+stop_if: ">10% invalid in the first 50 calls (the run stops itself with exit code 3), any auth error, a rate-limit loop, or no record after 10 minutes"
+
+returns:
+  - /data/raw/v2
+  - /logs/RC-10.log
+share_to: "shared drive: TasteAlign/runs/RC-10/ (never git). Send data owner: records written / about 2,096 for S1, S2, S3 and S5 (2,050 + 46 new; more if retried ids succeed), failures per family, calls, real cost, minutes"

@@ -1,0 +1,21 @@
+# RC-12e: E4: SMPO model on the gold set, default format prompt, official sampling, 3 seeds. Launched by Pavin.
+id: RC-12e
+title: "E4: SMPO model, gold set, 3 seeds"
+owner: evaluation
+release_tag: release-20261210-1324
+
+kind: module
+max_minutes: 30
+estimate: {minutes: 20, cost_usd: 1.30, source: "RC-07c / RC-07d (same eval, same model size); val has 300 items, test 600, gold 77"}
+
+args:
+  name: tastealign.eval.run
+  args: "--model /mnt/halo/checkpoints/smpo-rc12-merged --split gold --seeds 0 1 2 --out /mnt/halo/results/RC-12"
+
+go_if: "log shows 'split=gold, backend=hf, seeds=[0, 1, 2], prompt=format', then a 'seed 0:' line"
+stop_if: "'does not match FROZEN.sha256', an import or model loading error, or no 'seed 0:' line after 20 minutes"
+
+returns:
+  - /results/RC-12
+  - /logs/RC-12e.log
+share_to: "evaluation owner: the seed lines, the final line and the results JSON"

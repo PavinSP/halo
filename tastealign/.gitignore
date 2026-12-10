@@ -1,0 +1,44 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+.modal.toml
+
+# data, checkpoints and run outputs: share via the drive / HF, never git
+/data/*
+# eval data is small and must be committed so the judges can run the eval
+!/data/eval/
+checkpoints/
+runs_out/
+/handoff/
+trajectories/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+wandb/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# local teacher reply cache
+.cache/
+# filled-in hand-written test conversations must not be committed before the freeze
+my_gold*
+gold_filled*
+docs/gold/*_filled*

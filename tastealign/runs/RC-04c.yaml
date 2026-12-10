@@ -1,0 +1,26 @@
+# RC-04c: validate `halo run merge-peft-adapters` on the adapter RC-04b saved. reproduce.sh calls it twice and it has never run here.
+# Pavin launches this card; no GPU needed for the merge itself, but the card runs in the same image.
+id: RC-04c
+title: "Merge the RC-04b SMPO smoke adapter"
+owner: training
+release_tag: pending      # tag of main after this card is merged
+
+kind: merge
+max_minutes: 15
+estimate: {minutes: 3, cost_usd: 0.15, source: "a 4B LoRA merge: loading the base model, adding the adapter, saving about 8 GB"}
+
+args:
+  adapter_dir: /mnt/halo/checkpoints/tastealign-smoke-rc04b/checkpoint-10
+  output_dir: /mnt/halo/checkpoints/tastealign-smoke-rc04c-merged
+
+before_launch:
+  - "RC-04b finished and saved checkpoint-10 (adapter_model.safetensors) on the halo-runs volume."
+  - "Free check: python training/modal_train.py --card runs/RC-04c.yaml"
+
+go_if: "the merge finishes without error and the output folder holds model weights (safetensors) and config.json"
+stop_if: "an error about the adapter, the base model or a tied embedding, or no output after 10 minutes"
+
+returns:
+  - /checkpoints/tastealign-smoke-rc04c-merged
+  - /logs/RC-04c.log
+share_to: "shared drive: TasteAlign/runs/RC-04c/ (never git). Send training owner: pass or fail, output size, minutes, any warning"

@@ -1,0 +1,35 @@
+# RC-05h: S1/S4 check after the Why-line fix (RC-05g: 5 of 90 failed with 'featuring X as required ingredients' in the Why line). The same 30 + 30 scenarios as RC-05f/g, so it can be compared record by record. Before that: #56 (quality owner's review of RC-05f: clear F4 hidden items, F6_ignored_feedback that really goes against the feedback, 'required' as admission word)
+# Owner: data owner (says go/stop). Launched by Pavin. New out folder, so nothing is skipped. RC-05g: 85 of 90 written, 0 admission words, all F4 items clear, all F6 answers show the opposite.
+id: RC-05h
+title: "S1/S4 check: 30 records each, after the Why-line fix, before the full data run"
+owner: data
+release_tag: release-20261209-1317   # main c3bbe44 (after #60); the same tag is used for RC-05
+
+kind: datagen
+max_minutes: 20           # hard stop (exit 124). RC-05f wrote 90 records in about 3 minutes.
+
+# RC-05f: 90 records, 328 calls, $0.15 by the log. The run stops itself at $2 (max_cost_usd in the config).
+estimate: {minutes: 3, cost_usd: 0.15, source: "--dry-run on tastealign/configs/datagen_rc05h.yaml: 60 records, 201 calls, $0.05 at list price; scaled up for reasoning tokens and retries"}
+
+args:
+  config: tastealign/configs/datagen_rc05h.yaml
+  out: raw/rc05h
+  seed: 2026
+
+before_launch:
+  - "Wait for data owner's go."
+  - "Check out the tag first: git switch --detach release-20261209-1317 (Modal uploads the local working tree). Back to main once the run is going."
+  - "Run the free dry run (expect records=60, calls=201): python -m tastealign.datagen.generate --config tastealign/configs/datagen_rc05h.yaml --seed 2026 --dry-run"
+
+go_if: "log says '0 records already done, 60 to go'; records appear; no auth/key error"
+stop_if: "any auth error, a rate-limit loop, or no record after 5 minutes"
+# S1 is included to see the effect of the reworded wrong-answer directive (#56 review: 'MUST include' made the teacher write 'as required', 18% of the saved rejected answers, mostly S1/S4). Expect far fewer retries and failures than on RC-05f.
+# Pass mark (data owner): failure rate under about 5%; every F4 hidden item written in a form that clearly breaks the rule (no gelatin for halal-only users);
+# no F6_ignored_feedback answer that still follows the feedback; no 'assistant/required/assumed/older/earlier' words in rejected answers; no non-English answer.
+# Then quality owner reviews about 10 of the records with the same six questions.
+
+returns:
+  - /data/raw/rc05h/master_train.jsonl
+  - /data/raw/rc05h/failures.jsonl
+  - /logs/RC-05h.log
+share_to: "shared drive: TasteAlign/runs/RC-05h/ (never git). Send data owner: records written / 60, failures per family, calls, real cost, minutes"

@@ -1,0 +1,36 @@
+# RC-11b: S6 pilot after the second fix, from quality owner's review of the RC-11a sample (10 records): F6_ignored Why lines read as hints (5 of 5), 4 of 22 chosen S6 answers contained what the feedback rejects
+# (cream, butter, cheese for "light"; RC-05: 36 of 488), "vegetarian-style" next to chicken stock, "(typo: luv)" notes in user messages.
+# The fix (PR "S6 chosen check"): the chosen S6 answer is retried if its ingredients/steps contain what the feedback rejects; a wrong F6_ignored answer is retried if its Why line describes it
+# (oil, cream, butter, rich, heavy, fried, crispy, light, soft); "vegan/vegetarian/halal/gluten-free/dairy-free/pescatarian + friendly/style" are admission words; the "(typo: ...)" note is stripped.
+# Same 30 S6 scenarios as RC-05f/g/h and RC-11a. Owner: data owner (says go/stop). Launched by Pavin. New out folder, so nothing is skipped.
+id: RC-11b
+title: "S6 pilot: 30 records, after the S6 chosen check and the F6 Why-line fix, before the replacement run"
+owner: data
+release_tag: pending      # the tag cut after the fix PR is merged
+
+kind: datagen
+max_minutes: 20
+
+estimate: {minutes: 3, cost_usd: 0.05, source: "--dry-run on tastealign/configs/datagen_rc11b.yaml; the RC-11a pilot of 60 records cost $0.05"}
+
+args:
+  config: tastealign/configs/datagen_rc11b.yaml
+  out: raw/rc11b
+  seed: 2026
+
+before_launch:
+  - "Wait for data owner's go."
+  - "Check out the tag first (the one in release_tag): git switch --detach <release_tag> (Modal uploads the local working tree). Back to main once the run is going."
+  - "Run the free dry run (expect records=30): python -m tastealign.datagen.generate --config tastealign/configs/datagen_rc11b.yaml --seed 2026 --dry-run"
+
+go_if: "log says '0 records already done, 30 to go'; records appear; no auth/key error"
+stop_if: "any auth error, a rate-limit loop, no record after 5 minutes, or more than 10% invalid in the first 50 calls (the run stops itself)"
+# Pass mark (data owner): S6 writes at least 28 of 30 (under about 7% failed: the new checks retry chosen and F6_ignored answers; if more fail, drop part of the check, do not loop again);
+# no word of oil, cream, butter, rich, heavy, fried, crispy, light or soft in an F6_ignored Why line; no chosen S6 answer with cream, butter or cheese for "light" / "less creamy" or deep-frying for "low oil";
+# 0 admission words (also "vegetarian-style"/"X-friendly"); 0 "(typo" notes; 0 non-English. Then quality owner reads about 6 of the records.
+
+returns:
+  - /data/raw/rc11b/master_train.jsonl
+  - /data/raw/rc11b/failures.jsonl
+  - /logs/RC-11b.log
+share_to: "shared drive: TasteAlign/runs/RC-11b/ (never git). Send data owner: records written / 30, failures per family, calls, real cost, minutes"

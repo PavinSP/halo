@@ -1,0 +1,21 @@
+# RC-06b: baseline E0 on the FROZEN gold set (77 hand-written items, 3 seeds). Same settings as RC-06. Launched by Pavin.
+id: RC-06b
+title: "Baseline E0: base model on the frozen gold set, 3 seeds"
+owner: evaluation
+release_tag: release-20261210-0710   # this card is the only addition on top of the tag
+
+kind: module
+max_minutes: 30
+estimate: {minutes: 6, cost_usd: 0.40, source: "H100 at $3.95/h; mostly model load, 3 x 77 items"}
+
+args:
+  name: tastealign.eval.run
+  args: "--model Qwen/Qwen3-4B-Instruct-2507 --split gold --seeds 0 1 2 --out /mnt/halo/results/RC-06"
+
+go_if: "log shows '77 items, split=gold, backend=hf, seeds=[0, 1, 2], prompt=format', no warning"
+stop_if: "'does not match FROZEN.sha256', any ImportError, or no 'seed 0:' line after 15 minutes"
+
+returns:
+  - /results/RC-06
+  - /logs/RC-06b.log
+share_to: "evaluation owner: the three 'seed N:' lines, the final 'items=77' line and the results JSON"

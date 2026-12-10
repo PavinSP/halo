@@ -1,0 +1,29 @@
+# RC-02: pilot of ~200 records on the cloud teacher (launched by Pavin with his keys). Reviewed by quality owner + knowledge owner.
+teacher_model: openai/gpt-oss-120b      # key + base URL come from Pavin's Modal secret, never from this file
+prompt_version: v1
+cache_dir: /mnt/halo/cache/teacher      # on the Modal volume, so a re-run after a crash costs nothing
+temp_conversation: 0.9
+temp_answer: 0.7
+n_rejected: 2
+# combinations the EVALUATION uses (evaluation owner, 2026-12-08): never in train or val. [allergy, cuisine]; holdout_max_people: no meal for 3.
+holdout_combos: [[sesame, Ethiopian], [lupin, German], [molluscs, Korean], [celery, Mexican], [mustard, Thai]]
+holdout_max_people: 2
+drop_hard_share: 0.4        # share of S1-S4 records that also get the generic 'forgot a hard rule' rejected answer (RC-02: ~100%)
+# chosen-answer check: allergy_strict (EU-14 allergies count 'may contain', diets/dislikes only certain) | strict | certain
+chosen_check: allergy_strict
+# chosen length / rejected length should stay in this range, so 'longer (or shorter) wins' cannot be learned; best effort within max_attempts
+len_ratio_range: [0.7, 1.4]
+max_attempts: 3
+concurrency: 16
+n_per_family: {S1: 34, S2: 34, S3: 33, S4: 33, S5: 33, S6: 33}
+n_val_per_family: {}
+# cost model: real prices given by Pavin on 2026-12-08 (USD per 1M tokens). Re-check them on the provider's price page before RC-05.
+price_in_per_m: 0.15
+price_out_per_m: 0.60
+prices_verified: true
+est_output_tokens_conv: 450
+est_output_tokens_answer: 220
+est_seconds_per_call: 6
+# safety limits (the run stops itself)
+max_cost_usd: 2
+abort_if_invalid_rate: 0.10

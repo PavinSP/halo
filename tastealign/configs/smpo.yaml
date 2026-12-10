@@ -1,0 +1,34 @@
+# Preference stage: adapted from Halo's Qwen3.5-9B SMPO recipe.
+# MOD comments identify TasteAlign-specific settings.
+model_name_or_path: tastealign-halo/TasteAlign-Qwen3-4B-SFT  # MOD: merged SFT checkpoint uploaded by Pavin
+dataset:
+  - tastealign-halo/FoodPrefAlign-Pref@train  # MOD: synthetic and on-policy preference pairs; verify split syntax before launch
+test_size: 0.02
+seed: 42
+use_peft: true  # MOD: train a LoRA adapter instead of full fine-tuning
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+beta: 1.0
+target_margin: 0.4
+initial_margin: 0.2
+chosen_sft_ratio: 0.75  # SFT anchor helps preserve answer quality
+loss_type: smooth_lower_bound
+learning_rate: 2.0e-05  # MOD: higher than the full-fine-tuning recipe for LoRA
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1  # MOD: one preference-training epoch
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs: {use_reentrant: false}
+max_length: 2048
+max_prompt_length: 1536
+output_dir: checkpoints/tastealign-smpo
+eval_strategy: steps
+eval_steps: 50
+save_steps: 100
+save_total_limit: 3
+save_only_model: true
+logging_steps: 1
+report_to: none
+generate_eval_examples: false  # MOD: RC-04b: the SMPO trainer generates text at every evaluation by default (about 22 s per example, 50 examples); that would take hours

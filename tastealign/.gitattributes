@@ -1,0 +1,4 @@
+# Team planning notes: never exported into the competition repo (scripts/sync_to_competition.sh uses git archive).
+docs/plan export-ignore
+docs/gold export-ignore
+data/eval/* -text

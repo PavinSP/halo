@@ -1,0 +1,31 @@
+# RC-11: REPLACES the S4 and S6 records of RC-05. Same seed 2026 in a NEW out folder (raw/v3): same scenarios (they depend only on family, seed, idx), new rejected answers.
+# Conversations and chosen answers use unchanged prompts, so the teacher cache on the Modal volume replays them for free; only the changed prompts are billed.
+# After the run: the final data = RC-05 + RC-10 for S1, S2, S3, S5 and raw/v3 for S4 and S6 (RC-05's S4/S6 are dropped). Spare indices (S4 510/51, S6 610/61) cover failures and the overlap filter.
+# Owner: data owner (says go/stop). Launched by Pavin. Only after RC-11a passed. RC-11b (S6 pilot) failed on the Why-line ban, which #94 removed; no further pilot. The tag is the one cut after #94.
+id: RC-11
+title: "S4/S6 replacement run: 1,232 records (S4 510 + 51 val, S6 610 + 61 val), same scenarios, fixed prompts"
+owner: data
+release_tag: release-20261210-0957   # main after #96 (35% guard); the first 111 records were written on release-20261210-0937 (#94), same prompts and checks
+
+kind: datagen
+max_minutes: 60
+
+estimate: {minutes: 30, cost_usd: 1.5, source: "--dry-run on tastealign/configs/datagen_rc11.yaml: 1,232 records, 4,435 calls, $1.09 at list price (cached conversations and chosen answers are free); real cost was 15% above list in RC-05"}
+
+args:
+  config: tastealign/configs/datagen_rc11.yaml
+  out: raw/v3
+  seed: 2026
+
+before_launch:
+  - "data owner confirms go (RC-11a S4 pilot passed; RC-11b failed on the Why-line ban, removed in #94; no further pilot; quality owner checks a small S6 sample after this run)."
+  - "Check out the tag first: git switch --detach release-20261210-0957 (Modal uploads the local working tree). Back to main once the run is going."
+  - "Run the free dry run (expect records=1232, calls=4435): python -m tastealign.datagen.generate --config tastealign/configs/datagen_rc11.yaml --seed 2026 --dry-run"
+
+go_if: "log says 'N records already done' (111 from the two stopped runs, the rest to go); records appear; after the first 50 teacher calls fewer than 35% invalid; no auth/key error"
+stop_if: ">35% invalid in the first 50 live calls (the run also stops itself with exit code 3), any auth error, a rate-limit loop, no record after 10 minutes, or the Nebius dashboard shows more than $4 spent"
+
+returns:
+  - /data/raw/v3
+  - /logs/RC-11.log
+share_to: "shared drive: TasteAlign/runs/RC-11/ (never git). Send data owner: records written / 1232, failures per family, calls, real cost, minutes"

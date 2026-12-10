@@ -1,0 +1,15 @@
+# RC-01: Halo smoke test. Proves that Modal, the Halo 1.3.0 Hopper image, an H100 and the
+# training loop work together, before any of our own code or data is involved.
+id: RC-01
+title: Halo smoke test (Qwen3-4B LoRA SFT, 5 steps)
+owner: Pavin
+release_tag: none            # uses only Halo's shipped example
+kind: smoke
+max_minutes: 45              # hard stop; worst case about $3 of H100 time
+estimate: "20-40 min wall clock (image pull, model + UltraChat download and tokenizing, 5 steps), about $1-2"
+args: {}
+go_if: "exit code 0 and the log shows a loss for steps 1-5"
+stop_if: "no loss line after 40 min, or any CUDA/NCCL error"
+returns:
+  - /logs/RC-01.log
+share_to: "team chat: screenshot of the 5 loss lines"

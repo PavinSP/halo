@@ -1,0 +1,21 @@
+# RC-12b: merge the RC-12 SMPO adapter (final checkpoint 279) into the merged SFT model. Launched by Pavin.
+id: RC-12b
+title: "Merge the SMPO adapter (tastealign-smpo-rc12/checkpoint-279)"
+owner: training
+release_tag: release-20261210-1324
+
+kind: merge
+max_minutes: 15
+estimate: {minutes: 2, cost_usd: 0.15, source: "RC-07b took about 1 minute"}
+
+args:
+  adapter_dir: /mnt/halo/checkpoints/tastealign-smpo-rc12/checkpoint-279
+  output_dir: /mnt/halo/checkpoints/smpo-rc12-merged
+
+go_if: "the log ends with 'Merged model saved to' and exit code 0"
+stop_if: "an error about the adapter or the base model, or no output after 10 minutes"
+
+returns:
+  - /checkpoints/smpo-rc12-merged
+  - /logs/RC-12b.log
+share_to: "training owner: pass or fail"

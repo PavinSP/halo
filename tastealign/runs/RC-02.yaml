@@ -1,0 +1,31 @@
+# RC-02: data generation PILOT. 200 records with the cloud teacher, to measure the real pass rate, cost and quality
+# before the full run (RC-05). Nothing here is final data. Owner: data owner (says go/stop). Launched by Pavin.
+id: RC-02
+title: "Data generation pilot: 200 records (S1-S6) with the cloud teacher"
+owner: data
+release_tag: release-20261208-1410      # tag of the commit that contains this card (created right after this change is merged)
+
+kind: datagen
+max_minutes: 45                  # hard stop (exit 124). The dry run says ~5 min of calls; the rest is image start and slack.
+
+# Dry run (no API call): 777 teacher calls, ~0.27M tokens in, ~0.22M out, about $0.17 at $0.15 in / $0.60 out per 1M tokens.
+# The output estimate is for a non-reasoning model; gpt-oss writes reasoning tokens, so expect a multiple of it. The run stops itself at $2 (max_cost_usd in the config).
+estimate: {minutes: 20, cost_usd: 1.0, source: "--dry-run on configs/datagen_pilot.yaml: 777 calls, $0.17 plus allowance for reasoning tokens"}
+
+args:
+  config: tastealign/configs/datagen_pilot.yaml
+  out: rc02-pilot
+  seed: 2026
+
+before_launch:
+  - "Confirm TEACHER_MODEL in the Modal secret 'teacher-secret' is the exact Nebius model id (plan: openai/gpt-oss-120b)."
+  - "Run the free dry run and send data owner the one-line estimate: python -m tastealign.datagen.generate --config tastealign/configs/datagen_pilot.yaml --seed 2026 --dry-run"
+
+go_if: "log says '0 records already done, 200 to go'; records appear; after the first 50 teacher calls fewer than 10% are invalid; no auth/key error"
+stop_if: ">10% invalid in the first 50 calls (the run also stops itself with exit code 3), any auth error, a rate-limit loop, or the Nebius dashboard shows more than $1 spent before 100 records exist"
+
+returns:
+  - /data/rc02-pilot/master_train.jsonl
+  - /data/rc02-pilot/failures.jsonl
+  - /logs/RC-02.log
+share_to: "team drive folder 'rc02-pilot' (never git). Send data owner: records written / 200, failures, total teacher calls, real cost from the Nebius dashboard, minutes"

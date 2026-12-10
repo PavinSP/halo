@@ -1,0 +1,8 @@
+Below is a chat between a USER and a cooking assistant. Write the USER's NEXT message: the final request.
+
+WRITING STYLE OF THE USER: $style
+CHAT SO FAR:
+$chat
+
+The user now asks the assistant for a meal $who, $when. What they want: $ask.
+Write ONE short, natural message in English only. Do not add any new diet, allergy or preference. Output only the message text.

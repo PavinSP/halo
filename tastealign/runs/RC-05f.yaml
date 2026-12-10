@@ -1,0 +1,32 @@
+# RC-05f: S1/S4/S6 check after #49 (quality owner's review: no admission words, English-only answers, F4 hidden item, S4 request) and #48 (318 ingredients).
+# Owner: data owner (says go/stop). Launched by Pavin. New out folder, so nothing is skipped.
+id: RC-05f
+title: "S1/S4/S6 check: 30 records each before the full data run"
+owner: data
+release_tag: release-20261209-1147
+
+kind: datagen
+max_minutes: 20           # hard stop (exit 124). RC-05e wrote 60 records in about 3 minutes.
+
+# RC-05e: 60 records, 210 calls, $0.05. The run stops itself at $2 (max_cost_usd in the config).
+estimate: {minutes: 3, cost_usd: 0.15, source: "--dry-run on tastealign/configs/datagen_s146check.yaml: 90 records, 313 calls, $0.08 at list price; scaled up for reasoning tokens and retries"}
+
+args:
+  config: tastealign/configs/datagen_s146check.yaml
+  out: raw/s146check
+  seed: 2026
+
+before_launch:
+  - "Wait for data owner's go."
+  - "Check out the tag first: git switch --detach release-20261209-1147 (Modal uploads the local working tree). Back to main once the run is going."
+  - "Run the free dry run (expect records=90, calls=313): python -m tastealign.datagen.generate --config tastealign/configs/datagen_s146check.yaml --seed 2026 --dry-run"
+
+go_if: "log says '0 records already done, 90 to go'; records appear; no auth/key error"
+stop_if: "any auth error, a rate-limit loop, or no record after 5 minutes"
+# Pass mark (data owner): failure rate under about 5%; no record not in English; no 'assumed/older/earlier' words in the rejected answers; S4 chosen answers name the requested dish.
+
+returns:
+  - /data/raw/s146check/master_train.jsonl
+  - /data/raw/s146check/failures.jsonl
+  - /logs/RC-05f.log
+share_to: "shared drive: TasteAlign/runs/RC-05f/ (never git). Send data owner: records written / 90, failures per family, calls, real cost, minutes"

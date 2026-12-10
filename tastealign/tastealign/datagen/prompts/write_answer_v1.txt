@@ -1,0 +1,13 @@
+Write the body of a cooking assistant's reply for this situation.
+
+THE REPLY IS FOR: $who
+HARD RULES (absolute, never broken): $hard
+SOFT PREFERENCES (follow them unless a hard rule forbids it): $soft
+CONTEXT: location $city, month $month. $season_line
+$forbidden_line$directive
+Write every word in English, including the steps and the explanation; a dish may keep its original name (for example "Paella") but nothing else may be in another language.
+Output EXACTLY these four labelled lines and nothing else (no markdown, no preamble):
+Dish: <one dish name>
+Ingredients: <comma-separated list of ALL ingredients including oil, salt and sauces>
+How to make it: <3-6 short numbered steps, in one paragraph>
+Why this fits: <1-2 sentences that refer to the rules and preferences above>

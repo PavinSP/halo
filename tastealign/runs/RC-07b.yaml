@@ -1,0 +1,21 @@
+# RC-07b: merge the RC-07 SFT adapter (final checkpoint 236) into the base model, so it can be scored and used for SMPO. Launched by Pavin.
+id: RC-07b
+title: "Merge the SFT adapter (sft-002/checkpoint-236)"
+owner: training
+release_tag: release-20261210-0957
+
+kind: merge
+max_minutes: 15
+estimate: {minutes: 3, cost_usd: 0.20, source: "RC-04c (the same merge on the smoke adapter) took about 2 min"}
+
+args:
+  adapter_dir: /mnt/halo/checkpoints/sft-002/checkpoint-236
+  output_dir: /mnt/halo/checkpoints/sft-002-merged
+
+go_if: "the merge finishes without error and the output folder holds safetensors and config.json"
+stop_if: "an error about the adapter or the base model, or no output after 10 minutes"
+
+returns:
+  - /checkpoints/sft-002-merged
+  - /logs/RC-07b.log
+share_to: "training owner: pass or fail, minutes"

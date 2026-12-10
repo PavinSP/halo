@@ -1,0 +1,34 @@
+# RC-12 SMPO v1: train a preference LoRA from the completed SFT merge on the Modal volume.
+# Uses the cleaned preference pairs converted from quality owner's final master_train.jsonl.
+model_name_or_path: /mnt/halo/checkpoints/sft-002-merged
+dataset:
+  - tastealign-halo/FoodPrefAlign-Pref@train
+test_size: 0.02
+seed: 42
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+beta: 1.0
+target_margin: 0.4
+initial_margin: 0.2
+chosen_sft_ratio: 0.75
+loss_type: smooth_lower_bound
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs: {use_reentrant: false}
+max_length: 2048
+max_prompt_length: 1536
+output_dir: checkpoints/tastealign-smpo-rc12
+eval_strategy: steps
+eval_steps: 50
+save_steps: 100
+save_total_limit: 3
+save_only_model: true
+logging_steps: 1
+report_to: none
+generate_eval_examples: false  # Keep SMPO eval fast, as in the tested smoke config.

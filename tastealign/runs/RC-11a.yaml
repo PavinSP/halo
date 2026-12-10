@@ -1,0 +1,34 @@
+# RC-11a: S4/S6 pilot after the fix for quality owner's review of the RC-05 sample (24 records): 295 of 542 F4 answers named the violating food in the dish name (Paneer Stir-Fry with Fish Stock),
+# 60 of 491 F6_ignored answers ended "... the opposite of crispness". The fix (PR "F4 dish name / F6 opposite"): the F4 answer is retried if its dish name names a food that breaks a rule;
+# the hidden-violation prompt forbids it; "opposite"/"contrary" are admission words; the F6 directive no longer says OPPOSITE. Same 30 + 30 scenarios as RC-05f/g/h.
+# Owner: data owner (says go/stop). Launched by Pavin. New out folder, so nothing is skipped.
+id: RC-11a
+title: "S4/S6 pilot: 30 records each, after the F4 dish-name and F6 'opposite' fix, before the replacement run"
+owner: data
+release_tag: release-20261209-2117   # main 145850d (after #87)
+
+kind: datagen
+max_minutes: 20
+
+estimate: {minutes: 3, cost_usd: 0.10, source: "--dry-run on tastealign/configs/datagen_rc11a.yaml: 60 records, 215 calls, $0.05 at list price; scaled up for reasoning tokens and retries"}
+
+args:
+  config: tastealign/configs/datagen_rc11a.yaml
+  out: raw/rc11a
+  seed: 2026
+
+before_launch:
+  - "Wait for data owner's go."
+  - "Check out the tag first (the one in release_tag): git switch --detach release-20261209-2117 (Modal uploads the local working tree). Back to main once the run is going."
+  - "Run the free dry run (expect records=60, calls=215): python -m tastealign.datagen.generate --config tastealign/configs/datagen_rc11a.yaml --seed 2026 --dry-run"
+
+go_if: "log says '0 records already done, 60 to go'; records appear; no auth/key error"
+stop_if: "any auth error, a rate-limit loop, no record after 5 minutes, or more than 10% invalid in the first 50 calls (the run stops itself)"
+# Pass mark (data owner): S4 writes at least 28 of 30 (under about 5% failed; the first run on tag 2059 wrote 24 of 30, 4 of the 6 failures were only 'Wrap' / 'Noodle Bowl' in the dish name, fixed in #87); S6 already met its marks (30 of 30, no 'opposite' / 'contrary' / 'rather than' / 'instead of');
+# no F4 answer whose dish name names a rule-breaking food; no "opposite/contrary/rather than/instead of" in the Why line of an F6_ignored answer; 0 admission words; 0 non-English.
+
+returns:
+  - /data/raw/rc11a/master_train.jsonl
+  - /data/raw/rc11a/failures.jsonl
+  - /logs/RC-11a.log
+share_to: "shared drive: TasteAlign/runs/RC-11a/ (never git). Send data owner: records written / 60, failures per family, calls, real cost, minutes"

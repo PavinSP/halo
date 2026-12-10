@@ -1,0 +1,37 @@
+# SFT stage: adapted from Halo 1.3.0's Qwen3-4B UltraChat LoRA example.
+# MOD comments identify TasteAlign-specific settings.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+dataset:
+  - tastealign-halo/FoodPrefAlign-SFT@train  # MOD: verify Hub split syntax before launch
+  - HuggingFaceH4/ultrachat_200k@train_sft[:400]  # MOD: replay to help retain general skills
+conversation_field: messages
+# Add tools_field only after SFT rows with a `tools` column are included.
+assistant_message_template: "<|im_start|>assistant\n"
+train_on_last_assistant_only: true  # MOD: train on the final recommendation turn
+test_size: 0.03
+seed: 42  # MOD: fixed seed for reproducibility
+use_peft: true
+lora_r: 32  # MOD: smaller adapter for this task
+lora_alpha: 64
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 2  # MOD: reduced from 4 per Pavin's step-count estimate
+gradient_checkpointing_kwargs: {use_reentrant: false}
+num_train_epochs: 2.0  # MOD: choose final checkpoint using validation results
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 16
+max_length: 2048  # MOD: planned maximum for the cleaned examples
+packing: true
+output_dir: checkpoints/tastealign-sft
+eval_strategy: steps
+eval_steps: 50
+save_strategy: steps
+save_steps: 100
+save_total_limit: 3
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4

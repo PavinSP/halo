@@ -1,0 +1,30 @@
+# RC-03: the one eval command in the bare Halo image: 10 items of the frozen test set, base model, HF backend, one seed.
+# Proves it runs with no installs and no API keys, and measures the speed for the RC-06 estimate.
+# The owner says go/stop on the call; it is launched from the release tag like every card.
+id: RC-03
+title: "Eval command in the bare Halo image (10 test items, base model)"
+owner: evaluation
+release_tag: pending      # tag of main after the freeze (data/eval/test.jsonl + FROZEN.sha256) and this card are merged
+
+kind: module
+max_minutes: 30           # hard stop (exit 124); about $1.98 maximum H100 time at $3.95/hour
+
+# Free dry run (Ollama on a Mac, qwen3:4b-instruct, 2026-12-09): 10 items in 83 s; pass 0.20, safe 0.60, hvr 0.20,
+# format 0.80. Command: python -m tastealign.eval.run --backend openai --base-url http://localhost:11434/v1
+#   --model qwen3:4b-instruct --split test --limit 10 --seeds 0 --out results/rc03_dry.json
+estimate: {minutes: 20, cost_usd: 1.32, source: "overview: RC-03 20 min / ~$1.5; model download + load is most of it, 10 items at batch 32 is one generate call"}
+
+args:
+  name: tastealign.eval.run
+  args: "--model Qwen/Qwen3-4B-Instruct-2507 --backend hf --split test --limit 10 --seeds 0 --out /mnt/halo/results/RC-03"
+
+before_launch:
+  - "Check out the tag first: git switch --detach <release_tag> (Modal uploads the local working tree). Back to main once the run is going."
+
+go_if: "log shows '10 items, split=test, backend=hf, seeds=[0], prompt=format' and NO 'not frozen' warning (the committed data/eval/test.jsonl is read and matches FROZEN.sha256); the model loads in bf16; no ImportError (only stdlib + torch/transformers needed)"
+stop_if: "a 'not frozen' warning or 'does not match FROZEN.sha256' error, any ImportError or pip install, an API key or network error other than the model download, or no 'seed 0:' line after 15 minutes"
+
+returns:
+  - /results/RC-03
+  - /logs/RC-03.log
+share_to: "shared drive: TasteAlign/runs/RC-03/. Send evaluation owner: the 'seed 0:' line (pass, safe, hvr, format, seconds) and the results JSON"

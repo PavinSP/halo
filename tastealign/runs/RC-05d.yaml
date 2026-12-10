@@ -1,0 +1,35 @@
+# RC-05d: S1 re-check after #40 (S1 final request names the addressee; wrong dishes obey their own Applying line). Same 12 records as RC-05c.
+# (was RC-05c: S1 re-check after #36, 12 S1 records with the cloud teacher. Seed 2026, so indices 0-3 are the same scenarios as in RC-05a.
+# Owner: data owner (says go/stop). Launched by Pavin. New out folder: in raw/batch24 the generator would skip finished records.
+id: RC-05d
+title: "S1 re-check 2: 12 records after the addressee and consistency fixes (#40)"
+owner: data
+release_tag: pending      # tag of main after #40 (code + config come from it); the same tag is used for RC-05
+
+kind: datagen
+max_minutes: 20           # hard stop (exit 124). RC-05a (101 calls) took under a minute.
+
+# Cost from RC-05a: $0.05 for 101 calls, so 41 calls is about $0.02. The run stops itself at $2 (max_cost_usd in the config).
+estimate: {minutes: 3, cost_usd: 0.05, source: "--dry-run on tastealign/configs/datagen_s1check.yaml: 12 records, 41 calls, $0.01 at list price"}
+
+args:
+  config: tastealign/configs/datagen_s1check.yaml
+  out: raw/s1check2            # a NEW folder: raw/s1check already has the 12 finished records of RC-05c
+  seed: 2026
+
+before_launch:
+  - "Wait for data owner's go."
+  - "Run the free dry run (expect records=12, calls=41): python -m tastealign.datagen.generate --config tastealign/configs/datagen_s1check.yaml --seed 2026 --dry-run"
+
+go_if: "log says '0 records already done, 12 to go'; records appear; no auth/key error"
+stop_if: ">10% invalid replies, any auth error, a rate-limit loop, or no record after 5 minutes"
+
+# What the reviewer checks: 6 records are 'for me', 4 shared, 2 for the other person. NEW: every final message says who the meal is for;
+# no rejected answer breaks the rules of its own Applying line (RC-05c: 7 of 15 F1_owner answers did).
+# 'For me' chats must not suggest shared cooking, and should not announce the separate meal so bluntly that ownership is trivial.
+
+returns:
+  - /data/raw/s1check2/master_train.jsonl
+  - /data/raw/s1check2/failures.jsonl
+  - /logs/RC-05d.log
+share_to: "shared drive: TasteAlign/runs/RC-05d/ (never git). Send data owner: records written / 12, failures, calls, real cost, minutes"

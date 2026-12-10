@@ -1,0 +1,21 @@
+# RC-07c: E3 = the SFT model on the FROZEN test set, default format prompt, official sampling, 3 seeds. Same settings as the E0 baseline. Launched by Pavin, after RC-07b.
+id: RC-07c
+title: "E3: SFT model on the frozen test set, 3 seeds"
+owner: evaluation
+release_tag: release-20261210-0957
+
+kind: module
+max_minutes: 60
+estimate: {minutes: 20, cost_usd: 1.30, source: "the E0 run of the same size (RC-06 / RC-06b)"}
+
+args:
+  name: tastealign.eval.run
+  args: "--model /mnt/halo/checkpoints/sft-002-merged --split test --seeds 0 1 2 --out /mnt/halo/results/RC-07"
+
+go_if: "log shows '600 items, split=test, backend=hf, seeds=[0, 1, 2], prompt=format', no warning; then a 'seed 0:' line"
+stop_if: "'does not match FROZEN.sha256', a model loading error, or no 'seed 0:' line after 20 minutes"
+
+returns:
+  - /results/RC-07
+  - /logs/RC-07c.log
+share_to: "evaluation owner: the seed lines, the final line and the results JSON"

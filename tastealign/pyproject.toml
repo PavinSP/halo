@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tastealign"
+version = "0.0.1"
+description = "TasteAlign: post-training Qwen3-4B-Instruct-2507 with Halo to follow food preferences (Halo competition)."
+readme = "README.md"
+requires-python = ">=3.11"
+# Keep this list minimal. This env is for data + eval tooling, not Halo itself.
+# tastealign/eval/ and tastealign/validators/ must stay stdlib-friendly (at most torch/transformers/peft,
+# which the image already has): the judges rerun the eval in the bare Halo image, which installs nothing.
+# So never import pydantic/pyyaml from eval or validators code.
+dependencies = [
+    "pydantic>=2",
+    "pyyaml>=6",
+    "openai>=1.40",     # datagen only (tastealign/datagen/teacher.py)
+    "orjson>=3.9",      # datagen only
+    "tqdm>=4.66",       # datagen only
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+quality = ["matplotlib", "transformers"]
+
+[tool.setuptools.packages.find]
+include = ["tastealign*"]
+
+[tool.setuptools.package-data]
+# small data files that ship with the package (ontology CSV/JSON, prompt templates)
+"*" = ["*.json", "*.csv", "*.yaml", "*.txt", "*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

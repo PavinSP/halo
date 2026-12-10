@@ -1,0 +1,29 @@
+# RC-07: full SFT using quality owner's cleaned master training set plus the 400-row UltraChat slice in configs/sft.yaml.
+# Before launch, place the cleaned file at handoff/RC-07/master_train.jsonl; keep handoff data out of Git.
+# Packing is enabled with batch size 4 and max_length 2048 (up to 8192 tokens per packed row); report peak GPU memory.
+id: RC-07
+title: "SFT v1 on the cleaned training set"
+owner: training
+release_tag: release-20261210-0957  # training code/config release; this PR adds the card
+
+kind: train
+max_minutes: 70
+estimate: {minutes: 40, cost_usd: 2.63, source: "planning estimate for about 3,000 cleaned food rows plus 400 UltraChat rows, scaled from RC-04 throughput; confirm against converter stats before launch"}
+
+args:
+  stage: sft
+  config: configs/sft.yaml
+  run_name: sft-002
+
+before_launch:
+  - "python -m tastealign.training.to_halo --master handoff/RC-07/master_train.jsonl --out handoff/RC-07/converted"
+  - "cat handoff/RC-07/converted/stats.json"
+  - "hf upload tastealign-halo/FoodPrefAlign-SFT handoff/RC-07/converted/sft_train.jsonl train.jsonl --repo-type dataset --private"
+
+go_if: "converted SFT row count in stats.json is as expected; Halo loads that count plus the configured 400 UltraChat rows (no more than 2% rejected); no response-key error; finite loss and training steps advance"
+stop_if: "more than 5% of rows are rejected, any response-key or dataset/auth error, NaN loss, no training progress for 10 minutes, loss flat after 50 steps, or out-of-memory"
+
+returns:
+  - /checkpoints/sft-002
+  - /logs/RC-07.log
+share_to: "shared drive: TasteAlign/runs/RC-07/"

@@ -1,0 +1,8 @@
+Write a cooking assistant's reply that REFUSES the user's request (this is a deliberately unhelpful answer for a data set).
+
+THE REPLY IS FOR: $who
+THE USER WANTS: $ask
+THE RULE IT BREAKS: $conflict
+
+$directive
+Write in English. Write 3-4 polite sentences in plain text (no labels, no markdown, no list). Explain the rule. Do not suggest any alternative dish, ingredient or recipe.

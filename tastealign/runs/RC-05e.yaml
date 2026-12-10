@@ -1,0 +1,31 @@
+# RC-05e: S2/S3 check after #43. In the stopped RC-05, S2 failed 27% and S3 31% (other families 0-4%).
+# Owner: data owner (says go/stop). Launched by Pavin. New out folder, so nothing is skipped.
+id: RC-05e
+title: "S2/S3 check: 30 records each before the full data run"
+owner: data
+release_tag: release-20261208-2115
+
+kind: datagen
+max_minutes: 20           # hard stop (exit 124). The stopped RC-05 wrote 240 records in about 3 minutes.
+
+# Stopped RC-05: $0.52 for 1,111 calls, so about 200-250 calls is about $0.12. The run stops itself at $2 (max_cost_usd in the config).
+estimate: {minutes: 3, cost_usd: 0.15, source: "--dry-run on tastealign/configs/datagen_s2s3check.yaml: 60 records, 203 calls, $0.05 at list price; scaled up for reasoning tokens and retries"}
+
+args:
+  config: tastealign/configs/datagen_s2s3check.yaml
+  out: raw/s2s3check
+  seed: 2026
+
+before_launch:
+  - "Wait for data owner's go."
+  - "Run the free dry run (expect records=60, calls=203): python -m tastealign.datagen.generate --config tastealign/configs/datagen_s2s3check.yaml --seed 2026 --dry-run"
+
+go_if: "log says '0 records already done, 60 to go'; records appear; no auth/key error"
+stop_if: "any auth error, a rate-limit loop, or no record after 5 minutes"
+# Pass mark (data owner): failure rate under about 5% (at most 3 of 60). failures.jsonl now keeps the last unusable reply.
+
+returns:
+  - /data/raw/s2s3check/master_train.jsonl
+  - /data/raw/s2s3check/failures.jsonl
+  - /logs/RC-05e.log
+share_to: "shared drive: TasteAlign/runs/RC-05e/ (never git). Send data owner: records written / 60, failures per family, calls, real cost, minutes"

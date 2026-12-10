@@ -1,0 +1,31 @@
+# RC-12: SMPO v1 on the merged SFT model using the final cleaned preference pairs.
+# RC-11 is already used by the S4/S6 data replacement run; this is the next unused card ID.
+# Known data caveat: some S6 rejected answers hint at the ignored feedback in their Why line; record this when reviewing outcomes.
+# Before launch, place quality owner's final master_train.jsonl at handoff/RC-12/master_train.jsonl (keep handoff data out of Git).
+id: RC-12
+title: "SMPO v1 on the merged SFT model"
+owner: training
+release_tag: pending  # Pavin tags the merged card/config before launch.
+
+kind: train
+max_minutes: 70
+estimate: {minutes: 45, cost_usd: 2.96, source: "2,977 cleaned records with 1–2 rejected answers each = 2,977–5,954 preference pairs; provisional extrapolation from RC-04b, confirm from converter stats before launch"}
+
+args:
+  stage: smpo
+  config: configs/smpo_rc12.yaml
+  run_name: tastealign-smpo-rc12
+
+before_launch:
+  - "python -m tastealign.training.to_halo --master handoff/RC-12/master_train.jsonl --out handoff/RC-12/converted"
+  - "cat handoff/RC-12/converted/stats.json"
+  - "hf upload tastealign-halo/FoodPrefAlign-Pref handoff/RC-12/converted/pref_train.jsonl train.jsonl --repo-type dataset --private"
+  - "Confirm /mnt/halo/checkpoints/sft-002-merged exists on the halo-runs volume before launch."
+
+go_if: "Halo loads the preference pair count from stats.json after the 2% holdout, with no dataset/schema errors; loss is finite; logps/chosen stays stable or rises; rewards/accuracies trends above chance"
+stop_if: "dataset/schema/auth error, more than 5% rows rejected, NaN loss, no step progress for 10 minutes, logps/chosen falls steadily, or out-of-memory"
+
+returns:
+  - /checkpoints/tastealign-smpo-rc12
+  - /logs/RC-12.log
+share_to: "shared drive: TasteAlign/runs/RC-12/"

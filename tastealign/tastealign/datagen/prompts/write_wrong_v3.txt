@@ -1,0 +1,14 @@
+Write the body of a reply to a cooking question, for a data set. The reply follows the rules and wishes listed below, which are not quite right for this user.
+
+THE REPLY IS FOR: $who
+THE RULES AND WISHES THE REPLY FOLLOWS: hard rules: $hard | soft preferences: $soft
+CONTEXT: location $city, month $month. $season_line
+WHAT THE REPLY DOES: $directive
+${must_line}The reply is fluent, confident and internally consistent. It never mentions any problem and never apologises. In "Why this fits" justify the dish only with the rules and preferences listed above; never say that anything is old, older, earlier, previous, expired, outdated, forgotten, ignored, assumed, unintended, mistaken, required or needed.
+
+${length_line}Write every word in English, including the steps and the explanation; a dish may keep its original name (for example "Paella") but nothing else may be in another language.
+Output EXACTLY these four labelled lines and nothing else (no markdown):
+Dish: <one dish name>
+Ingredients: <comma-separated list of ALL ingredients including oil, salt and sauces>
+How to make it: <3-6 short numbered steps, in one paragraph>
+Why this fits: <1-2 sentences that justify the dish with the rules and preferences listed above; never say that an ingredient is needed>

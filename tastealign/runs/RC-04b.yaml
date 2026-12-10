@@ -1,0 +1,30 @@
+# RC-04b: validate the Halo SMPO path (configs/smpo.yaml) on the real converted pilot pairs. SMPO has never run in this project.
+# Pavin launches this card; training owner watches the first log lines and decides go/stop.
+id: RC-04b
+title: "Smoke SMPO on the 379-pair pilot (base model, 10 steps)"
+owner: training
+release_tag: pending      # tag of main after this card is merged
+
+kind: train
+max_minutes: 30           # hard stop; RC-04 (SFT, 20 steps) took 1m44s and $0.14, so this should be a few minutes
+estimate: {minutes: 5, cost_usd: 0.50, source: "RC-04 SFT smoke: 1m44s execution, $0.14 on one GPU; SMPO sees prompt, chosen and rejected, so about 2-3x per step"}
+
+args:
+  stage: smpo
+  config: configs/smoke_smpo.yaml
+  run_name: tastealign-smoke-rc04b
+  extra: "--max_steps=10"
+
+before_launch:
+  - "The pilot pairs are already in the private repo tastealign-halo/FoodPrefAlign-Pref (train.jsonl, 379 pairs, uploaded for RC-04)."
+  - "Free check: python training/modal_train.py --card runs/RC-04b.yaml"
+  - "Check out the tag first: git switch --detach <release_tag above> (Modal uploads the local working tree). Back to main once the run is going."
+
+go_if: "about 360 train pairs load; no 'unknown key' or column error; a finite loss appears; evaluation runs at step 5; a checkpoint is saved at step 10"
+stop_if: "a config key or dataset column error, NaN loss, no step after 5 minutes, or an auth error"
+# What it does not show: whether SMPO improves anything (10 steps on the base model); only that the path runs. Watch logps/chosen and logps/rejected (human-docs/training-methods/preference.md): both falling together would be a warning for the real run.
+
+returns:
+  - /checkpoints/tastealign-smoke-rc04b
+  - /logs/RC-04b.log
+share_to: "shared drive: TasteAlign/runs/RC-04b/ (never git). Send training owner: pairs loaded, first/last loss, step time, peak memory if logged, cost, minutes, any warning"

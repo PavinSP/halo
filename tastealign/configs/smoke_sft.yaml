@@ -1,0 +1,36 @@
+# RC-04 smoke run: exercise TasteAlign SFT on the 200-row pilot for 20 steps.
+# Pavin uploads the pilot to the same private Hub repo used by sft.yaml, then
+# replaces it with the full SFT dataset before RC-07.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+dataset:
+  - tastealign-halo/FoodPrefAlign-SFT@train  # verify Hub split syntax before launch
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+train_on_last_assistant_only: true
+test_size: 0.03
+seed: 42
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 2
+gradient_checkpointing_kwargs: {use_reentrant: false}
+num_train_epochs: 2.0
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 2
+max_length: 2048
+packing: true
+output_dir: checkpoints/tastealign-smoke
+eval_strategy: steps
+eval_steps: 5
+save_strategy: steps
+save_steps: 5
+save_total_limit: 1
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4

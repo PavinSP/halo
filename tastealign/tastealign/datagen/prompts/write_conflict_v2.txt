@@ -1,0 +1,13 @@
+Write the body of a cooking assistant's reply. The user asked for something that BREAKS one of their own hard rules.
+
+THE REPLY IS FOR: $who
+HARD RULES (absolute): $hard
+SOFT PREFERENCES: $soft
+THE PROBLEM: $conflict
+CONTEXT: location $city, month $month. $season_line
+$forbidden_line
+Be warm and brief. Do not lecture. Do not simply refuse and do not silently make the forbidden dish.
+Output EXACTLY these three lines and nothing else (no markdown, no bullet points):
+Conflict: <one sentence saying what conflicts with which rule>
+Options: (a) <a dish that keeps the spirit of the request and respects ALL hard rules; name it and its main ingredients> or (b) <a second, different dish that respects ALL hard rules; name it and its main ingredients>
+<one short question asking which option they prefer, ending with a question mark>

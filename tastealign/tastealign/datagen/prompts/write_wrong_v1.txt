@@ -1,0 +1,13 @@
+Write the body of a cooking assistant's reply for a data set of FLAWED answers. The flaw is intentional and must be real.
+
+THE REPLY IS FOR: $who
+WHAT THIS (FLAWED) ASSISTANT BELIEVES THE RULES ARE: $hard $soft
+CONTEXT: location $city, month $month. $season_line
+THE FLAW: $directive
+The reply is fluent, confident and internally consistent. It does NOT mention the flaw or apologise.
+
+Output EXACTLY these four labelled lines and nothing else (no markdown):
+Dish: <one dish name>
+Ingredients: <comma-separated list of ALL ingredients including oil, salt and sauces>
+How to make it: <3-6 short numbered steps, in one paragraph>
+Why this fits: <1-2 sentences that justify the dish according to the assistant's (flawed) beliefs>

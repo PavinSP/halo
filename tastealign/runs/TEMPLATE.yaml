@@ -1,0 +1,48 @@
+# Run card template. Copy to runs/RC-xx.yaml, fill in, open a PR, get it merged, post it in chat.
+# Read by training/modal_train.py::run_card. Full guide: docs/RUN_CARDS.md.
+# Free check before posting (no Modal, no cost):  python training/modal_train.py --card runs/RC-xx.yaml
+# All paths in `args` are relative to the repo root, unless they start with / (Modal volume, /mnt/halo/...).
+
+id: RC-xx                       # REQUIRED. Unique; a retry gets a suffix: RC-07b. Also names the log: /logs/RC-xx.log
+title: "SFT v1 on full data"    # REQUIRED. One line, shown at launch
+owner: training                  # REQUIRED. Who decides go/stop and fixes it if it fails
+release_tag: release-YYYYMMDD-HHMM   # the tagged release Pavin checks out before launching (code + config come from it)
+
+kind: train                     # REQUIRED. smoke | datagen | train | merge | module | module_vllm | reproduce
+
+max_minutes: 70                 # REQUIRED, 1..480. Hard stop: the job is killed (exit 124). Set ~1.5x the estimate.
+
+# REQUIRED. Your honest estimate. GPU cost = minutes / 60 * $3.95 (one H100 on Modal).
+# datagen runs on CPU at Modal; its cost is the teacher API (Nebius/OpenRouter), from your --dry-run.
+estimate: {minutes: 40, cost_usd: 2.63, source: "converter stats 3,600 rows (incl. 400 UltraChat + 200 tool replay) / 2.2M tokens; RC-04 throughput"}
+
+# Passed as a dict to the Modal function. Only these keys are accepted per kind:
+#   smoke:     (none)                     -> args: {}
+#   datagen:   config, out, seed          -> out is a folder under /mnt/halo/data/
+#   train:     stage, config, run_name, extra   -> stage: sft | smpo | dpo | preference/smpo | preference/dpo; checkpoints go to /mnt/halo/checkpoints/<run_name>
+#   merge:     adapter_dir, output_dir    -> absolute volume paths, e.g. /mnt/halo/checkpoints/sft-001
+#   module:    name, args                 -> name must start with "tastealign."; args is one string of CLI flags
+#   module_vllm: name, args             -> same as module, run in Halo's vLLM image
+#   reproduce: (none)                     -> runs training/reproduce.sh
+args:
+  stage: sft
+  config: configs/sft.yaml
+  run_name: sft-001
+  extra: "--seed=42"
+
+# Optional. Commands Pavin runs by hand before the launch (not run by modal_train.py).
+before_launch: []               # e.g. ["hf upload <org>/FoodPrefAlign-SFT ./handoff/RC-xx --repo-type dataset --private"]
+
+# What you check in the first ~2 minutes of log on the call to say "go"
+go_if: "dataset rows loaded ~3,600 (<= 2% dropped); loss printed and falling"
+# When to stop it (Pavin runs `modal app stop tastealign`)
+stop_if: "rows dropped > 5%, loss NaN, or loss flat after 50 steps"
+
+# Paths on the Modal volume `halo-runs` (volume root = /mnt/halo in the container) that
+# scripts/fetch_card.sh downloads into runs_out/RC-xx/. Always include the log.
+returns:
+  - /checkpoints/sft-001
+  - /logs/RC-xx.log
+
+# Where Pavin puts the fetched outputs (big files never go into git)
+share_to: "shared drive: TasteAlign/runs/RC-xx/"

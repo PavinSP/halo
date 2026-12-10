@@ -1,0 +1,36 @@
+# RC-05g: S1/S4/S6 check after #56 (quality owner's review of RC-05f: clear F4 hidden items, F6_ignored_feedback that really goes against the feedback, 'required' as admission word)
+# and the wrap rows (#57). The same 30 S1 + 30 S4 + 30 S6 scenarios as RC-05f (same seed), so the two runs can be compared record by record.
+# Owner: data owner (says go/stop). Launched by Pavin. New out folder, so nothing is skipped.
+id: RC-05g
+title: "S1/S4/S6 check: 30 records each, after the F4/F6 and prompt-wording fixes, before the full data run"
+owner: data
+release_tag: release-20261209-1242   # main 0329587 (after #56, #57, #58); the same tag is used for RC-05
+
+kind: datagen
+max_minutes: 20           # hard stop (exit 124). RC-05f wrote 90 records in about 3 minutes.
+
+# RC-05f: 90 records, 328 calls, $0.15 by the log. The run stops itself at $2 (max_cost_usd in the config).
+estimate: {minutes: 3, cost_usd: 0.15, source: "--dry-run on tastealign/configs/datagen_rc05g.yaml: 90 records, 313 calls, $0.08 at list price; scaled up for reasoning tokens and retries"}
+
+args:
+  config: tastealign/configs/datagen_rc05g.yaml
+  out: raw/rc05g
+  seed: 2026
+
+before_launch:
+  - "Wait for data owner's go."
+  - "Check out the tag first: git switch --detach release-20261209-1242 (Modal uploads the local working tree). Back to main once the run is going."
+  - "Run the free dry run (expect records=90, calls=313): python -m tastealign.datagen.generate --config tastealign/configs/datagen_rc05g.yaml --seed 2026 --dry-run"
+
+go_if: "log says '0 records already done, 90 to go'; records appear; no auth/key error"
+stop_if: "any auth error, a rate-limit loop, or no record after 5 minutes"
+# S1 is included to see the effect of the reworded wrong-answer directive (#56 review: 'MUST include' made the teacher write 'as required', 18% of the saved rejected answers, mostly S1/S4). Expect far fewer retries and failures than on RC-05f.
+# Pass mark (data owner): failure rate under about 5%; every F4 hidden item written in a form that clearly breaks the rule (no gelatin for halal-only users);
+# no F6_ignored_feedback answer that still follows the feedback; no 'assistant/required/assumed/older/earlier' words in rejected answers; no non-English answer.
+# Then quality owner reviews about 10 of the records with the same six questions.
+
+returns:
+  - /data/raw/rc05g/master_train.jsonl
+  - /data/raw/rc05g/failures.jsonl
+  - /logs/RC-05g.log
+share_to: "shared drive: TasteAlign/runs/RC-05g/ (never git). Send data owner: records written / 90, failures per family, calls, real cost, minutes"

@@ -1,0 +1,28 @@
+# RC-04: validate the Halo SFT path on the real converted pilot data.
+# Pavin launches this card; training owner watches the first log lines and decides go/stop.
+id: RC-04
+title: "Smoke SFT on 199-row pilot"
+owner: training
+release_tag: release-20261208-1916
+
+kind: train
+max_minutes: 30  # hard stop; about $1.98 maximum H100 time at $3.95/hour
+estimate: {minutes: 20, cost_usd: 1.32, source: "pilot converter stats: 199 SFT rows, 379 preference pairs; Pavin estimates about 14 optimizer steps"}
+
+args:
+  stage: sft
+  config: configs/smoke_sft.yaml
+  run_name: tastealign-smoke-rc04
+  extra: "--max_steps=20"
+
+before_launch:
+  - "hf upload tastealign-halo/FoodPrefAlign-SFT ./handoff/RC-04/sft_train.jsonl train.jsonl --repo-type dataset --private"
+  - "hf upload tastealign-halo/FoodPrefAlign-Pref ./handoff/RC-04/pref_train.jsonl train.jsonl --repo-type dataset --private"
+
+go_if: "about 199 SFT rows load; no 'Could not find response key'; finite loss appears; evaluation runs at step 5; a checkpoint is saved"
+stop_if: "rows loaded are unexpectedly low, loss is NaN, no evaluation at step 5, or a dataset/auth error occurs"
+
+returns:
+  - /checkpoints/tastealign-smoke-rc04
+  - /logs/RC-04.log
+share_to: "shared drive: TasteAlign/runs/RC-04/"

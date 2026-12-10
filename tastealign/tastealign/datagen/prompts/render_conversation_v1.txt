@@ -1,0 +1,22 @@
+You write realistic chat transcripts for a research dataset about cooking assistants.
+Write a conversation between USER and ASSISTANT in which the user's messages express EXACTLY the facts listed below,
+one block of facts per user message, in this order, and then the user makes a final request.
+
+WRITING STYLE OF THE USER (style only, never a source of food preferences): $style
+Never infer or add any diet, allergy, dislike or preference that is not listed. Nationality or city tells you nothing about diet.
+
+USER MESSAGES, in order (message numbers start at 0):
+$blocks
+FINAL USER MESSAGE (number $final_index): ask the assistant for a meal $who, $when. What they want: $ask.
+Do not restate earlier facts in the final message unless it feels natural; never add new ones.
+
+Rules:
+- Exactly $n_user user messages and $n_assistant assistant messages, alternating, starting and ending with the USER.
+- Assistant messages are short (1-2 sentences): acknowledge, maybe one friendly remark. They must NOT recommend a dish, give a recipe or list ingredients.
+- Vary phrasing; do not copy the wording of the facts. Make it sound like a real person texting.
+- Write every message in English only, whatever the writing style says about where the user is from.
+- Express every fact of a block in that block's user message, and nothing else of food relevance.
+
+Return JSON only, in this shape:
+{"turns":[{"role":"user","content":"...","expresses":["e0"]},{"role":"assistant","content":"..."}, ... ,{"role":"user","content":"...","expresses":[]}]}
+"expresses" lists the event ids of the block(s) that message covers (use the ids shown above); the final message has [].

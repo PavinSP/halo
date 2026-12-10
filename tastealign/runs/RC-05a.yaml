@@ -1,0 +1,31 @@
+# RC-05a: SMALL REAL BATCH, 24 records (4 per family) with the cloud teacher. Same code and settings as the full run (RC-05),
+# only fewer records. quality owner reviews the output before RC-05 is launched. Owner: data owner (says go/stop). Launched by Pavin.
+id: RC-05a
+title: "Small real batch: 24 records (S1-S6) before the full data run"
+owner: data
+release_tag: release-20261208-1927
+
+kind: datagen
+max_minutes: 30           # hard stop (exit 124). 24 records need about 3 minutes of calls; the rest is image start and slack.
+
+# Cost from the pilot: RC-02 cost $0.42 for 794 calls ($0.00053 per call). The dry run (no API call) says 24 records, 87 calls, so about $0.05 at the pilot price, plus retries.
+# The run stops itself at $2 (max_cost_usd in the config). Pavin said yes to this batch on 2026-12-08.
+estimate: {minutes: 8, cost_usd: 0.1, source: "RC-02 ($0.42 / 794 calls) scaled to 87 calls (--dry-run on configs/datagen_batch.yaml: 24 records, 87 calls, $0.02 at list price); dry run: python -m tastealign.datagen.generate --config tastealign/configs/datagen_batch.yaml --seed 2026 --dry-run"}
+
+args:
+  config: tastealign/configs/datagen_batch.yaml
+  out: raw/batch24
+  seed: 2026
+
+before_launch:
+  - "Confirm TEACHER_MODEL in the Modal secret 'teacher-secret' is the exact Nebius model id (openai/gpt-oss-120b)."
+  - "Run the free dry run and send data owner the one-line estimate (expect records=24, calls=87)."
+
+go_if: "log says '0 records already done, 24 to go'; records appear; after the first 50 teacher calls fewer than 10% are invalid; no auth/key error"
+stop_if: ">10% invalid in the first 50 calls, any auth error, a rate-limit loop, no record after 5 minutes, or the Nebius dashboard shows more than $0.50 spent"
+
+returns:
+  - /data/raw/batch24/master_train.jsonl
+  - /data/raw/batch24/failures.jsonl
+  - /logs/RC-05a.log
+share_to: "shared drive: TasteAlign/runs/RC-05a/ (never git). Send data owner: records written / 24, failures, total teacher calls, real cost from the Nebius dashboard, minutes"

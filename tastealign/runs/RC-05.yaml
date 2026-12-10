@@ -1,0 +1,38 @@
+# RC-05: data generation, FULL run. 3,000 train + 300 val records (S1-S6) with the cloud teacher.
+# Owner: data owner (says go/stop). Launched by Pavin. Do NOT launch before the small real batch has been reviewed (see before_launch).
+id: RC-05
+title: "Full data generation v1 (3,000 train + 300 val)"
+owner: data
+release_tag: release-20261209-1613
+
+kind: datagen
+max_minutes: 180          # hard stop (exit 124). The dry run says about 73 minutes at concurrency 16; the rest is image start and slack.
+
+# Dry run 2026-12-08 on main e10fc2f (no API call): 11,661 teacher calls, 4.41M tokens in, 3.32M out, $2.66 at $0.15 in / $0.60 out per 1M tokens.
+# That output estimate is for a non-reasoning model. gpt-oss writes reasoning tokens, so the cost estimate comes from the pilot instead:
+# RC-02 cost $0.42 for 794 calls ($0.00053 per call), so 11,661 calls is about $6.2, plus length-balance retries -> about $7 (VAT not included).
+# The run stops itself at max_cost_usd 15 (config) and re-running resumes where it stopped (card RC-05b).
+estimate: {minutes: 75, cost_usd: 7, source: "--dry-run on tastealign/configs/datagen_full.yaml: 11,661 calls; cost scaled from RC-02 ($0.42 / 794 calls)"}
+
+args:
+  config: tastealign/configs/datagen_full.yaml
+  out: raw/v2                 # NEW folder: raw/v1 holds the stopped run made with the old prompts, keep it and do not mix
+  seed: 2026
+
+before_launch:
+  - "data owner confirms go after the small real batch (20-30 records on this release tag) was reviewed by quality owner. Do not launch without that message."
+  - "Confirm TEACHER_MODEL in the Modal secret 'teacher-secret' is the exact Nebius model id (openai/gpt-oss-120b)."
+  - "Run the free dry run and send data owner the one-line estimate: python -m tastealign.datagen.generate --config tastealign/configs/datagen_full.yaml --seed 2026 --dry-run (expect about 11,661 calls)."
+  - "Check out the tag first: git switch --detach release-20261209-1613 (Modal uploads the local working tree). Back to main once the run is going."
+  - "Check the real Nebius prices once more: price_in_per_m 0.15, price_out_per_m 0.60 in the config."
+
+after_run:
+  - "Overlap check against the gold test set runs on the FULL RC-05 data with all 48 eval templates (main c4f9f1d has 48; RC-05h tag 1317 had 24)."
+
+go_if: "log says '0 records already done, 3300 to go'; records appear; after the first 50 teacher calls fewer than 10% are invalid; no auth/key error"
+stop_if: ">10% invalid in the first 50 calls (the run also stops itself with exit code 3), any auth error, a rate-limit loop, no record after 10 minutes, or the Nebius dashboard shows more than $4 spent before 1,000 records exist"
+
+returns:
+  - /data/raw/v2
+  - /logs/RC-05.log
+share_to: "shared drive: TasteAlign/runs/RC-05/ (never git). Send data owner: records written / 3300, failures, total teacher calls, real cost from the Nebius dashboard, minutes"

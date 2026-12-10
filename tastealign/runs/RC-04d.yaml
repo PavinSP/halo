@@ -1,0 +1,28 @@
+# RC-04d: first test of the eval path in Halo's vLLM image: serve the BASE model with vLLM and score 12 dev items built
+# from the eval templates (not the frozen test set, not the gold set). Shows that a model can be served and scored there,
+# and how long the server takes to start. Not a result: 12 dev items, base model only.
+# Pavin launches it with training/modal_vllm.py; evaluation owner owns the eval and gets the result.
+id: RC-04d
+title: "Eval path smoke: base model served by vLLM, 12 dev items"
+owner: evaluation
+release_tag: pending
+
+kind: module_vllm
+max_minutes: 20           # hard stop; vLLM start (model already cached on the volume) plus 12 short generations
+estimate: {minutes: 6, cost_usd: 0.40, source: "H100 at $3.95/h; vLLM start a few minutes, 12 generations of up to 700 tokens"}
+
+args:
+  name: tastealign.eval.serve_and_run
+  args: "--model Qwen/Qwen3-4B-Instruct-2507 --dev-items 12 --item-seed 0 --seed 0 --out /mnt/halo/results/rc04d-eval-smoke.json"
+
+before_launch:
+  - "Free check: python training/modal_train.py --card runs/RC-04d.yaml"
+  - "Launch with the vLLM file: modal run --detach training/modal_vllm.py::run_card --card runs/RC-04d.yaml"
+
+go_if: "the log says 'server ready after N s', then [1/12] ... [12/12] lines and a summary line items=12 pass=..."
+stop_if: "the server exits before it is ready, no 'server ready' after 15 minutes, or a CUDA/out-of-memory error"
+
+returns:
+  - /results/rc04d-eval-smoke.json
+  - /logs/RC-04d.log
+share_to: "evaluation owner: server start time, seconds per item, the summary line, and anything that failed"
