@@ -60,7 +60,7 @@ partner:
 final_review: false                             # true only in the very last commit
 trajectories: []                                # YOURS
 builds_on: ["https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507", "https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k"]
-writeup: "https://huggingface.co/spaces/pavinsp/TasteAlign"   # the Writeup tab
+writeup: "https://huggingface.co/spaces/pavinsp/TasteAlign-writeup"
 artifacts: ["tastealign/results/", "tastealign/experiments/EXPERIMENT_LOG.md"]
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code", model: "claude-sonnet-5-5"}, {name: "Claude Code", model: "claude-haiku-5-5"}]
 notes: ""                                       
